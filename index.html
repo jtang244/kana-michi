@@ -46,7 +46,7 @@ Letting people choose|Causative verbs|Add せる to the godan negative stem or �
 Speaking respectfully|Honorific language|Raise the status of someone else’s action with お + ます stem + になる. Some verbs have special forms. いらっしゃる covers going, coming and being present.|先生[せんせい]はもうお帰[かえ]りになりました。|The teacher has already gone home.|Respectfully ask if a guest is here • ＿か|いらっしゃいます|おります|まいります
 Formal introductions|Humble language|Lower your own action toward someone with お + ます stem + する. Use special verbs like うかがう for visiting or asking and もうす for giving your name.|明日[あした]、伺[うかが]います。|I’ll visit tomorrow.|Introduce yourself humbly • さとうと＿|申[もう]します|おっしゃいます|なさいます
 Reading between the lines|わけではない|Attach わけではない to a plain verb or い adjective to reject an inference. It often leaves room for exceptions. With a な adjective keep な.|嫌[きら]いなわけではありません。|It’s not that I dislike it.|いつも行[い]くわけではない means…|I don’t always go|I never go|I always go
-Reading a notice|Deadlines and exceptions|までに sets a deadline. まで describes duration. ただし introduces a restriction or exception that can change what you need to do.|金曜日[きんようび]までに申[もう]し込[こ]んでください。ただし、学生[がくせい]は木曜日[もくようび]までです。|Apply by Friday. Students must apply by Thursday.|Which deadline applies to a student?|Thursday|Friday|Saturday
+Reading a notice|Deadlines and exceptions|までに sets a deadline. まで describes duration. ただし introduces a restriction or exception that can change what you need to do.|金曜日[きんようび]までに申[もう]し込[こ]んでください。ただし、学生[がくせい]は木曜日[もくようび]までです。|Apply by Friday. Students must apply by Thursday.|{notice}<br><br>学生[がくせい]の申[もう]し込[こ]みは何曜日[なんようび]までですか。|木曜日[もくようび]|金曜日[きんようび]|土曜日[どようび]
 `.trim().split('\n').map(x=>x.split('|'))
 const units=['Japanese 1 review','Japanese 2','Intermediate','Beyond intermediate'],bounds=[0,4,12,20,24],main=document.querySelector('main'),nav=document.querySelector('nav')
 let state=JSON.parse(localStorage.michi||'{"done":[],"next":4}'),unit=level(state.next)
@@ -98,7 +98,7 @@ const words=`
 嫌[きら]い|disliked|pretty|easy
 申[もう]し込[こ]む|to apply|to apologize|to cancel
 `.trim().split('\n').map(x=>x.split('|'))
-function question(i){return [lessons[i][5],lessons[i].slice(6),i]}
+function question(i){return [lessons[i][5].replace("{notice}",lessons[i][3]),lessons[i].slice(6),i]}
 function exam(){show('<small>Placement exam</small><h1>Find your starting point</h1><p>Answer 16 questions on kana, grammar and reading. Choose “Unsure” to flag a topic for review. Your first missed grammar or reading question sets your starting lesson. Your completed lessons stay saved.</p>'+btn('Begin exam　 →','placement()')+(state.score?'<p>Last score · '+state.score+'</p>':''),2)}
 function placement(){start([['ぬ',['nu','ne','me']],['シ',['shi','tsu','so']],...[0,1,2,3,4,6,8,10,12,14,15,18,20,23].map(question)],2)}
 let queue,mode,pos,miss,options,script=0
