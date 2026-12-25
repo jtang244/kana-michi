@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Michi — Japanese study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#202927;font:16px/1.55 Arial,sans-serif}header{border-bottom:1px solid #deded7}nav,main{width:min(1120px,90%);margin:auto}nav,.line,.row,.tile{display:flex;align-items:center;gap:18px}nav{height:82px;gap:32px}button,select{font:600 14px Arial;color:inherit;cursor:pointer;background:none;border:none;padding:0}button:hover,nav .on{color:#ba3926}.brand{display:flex;align-items:center;gap:9px;font:bold 29px Georgia;letter-spacing:-1px;margin-right:auto}nav button:not(.brand){height:100%;color:#606662}nav button.on{box-shadow:inset 0 -3px #d84730;color:#c63b26}main{padding:34px 0 80px}.hero{position:relative;isolation:isolate;background:#f8e6cc;border-radius:22px;overflow:hidden;padding:48px}.hero svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}.hero p{max-width:385px;margin:14px 0 26px;color:#49463e}h1,h2,h3{margin:0;font:normal 54px/1.14 Georgia;letter-spacing:-2px}h2{font-size:32px;letter-spacing:-1px}h3{font-size:24px;letter-spacing:-.5px}small,.tag{font:bold 11px Arial;letter-spacing:1.6px;text-transform:uppercase;color:#a33726;display:block;margin-bottom:17px}.primary{padding:15px 22px;background:#202927;color:white;border-radius:30px}.primary:hover{background:#b53b28;color:white}.columns{display:grid;grid-template-columns:2fr 1fr;gap:56px;margin-top:42px}.line{justify-content:space-between;margin-bottom:20px}select,.secondary{border:1px solid #d6d7d1;border-radius:30px;padding:10px 15px;font-size:13px}.row,.tile{width:100%;text-align:left;padding:20px 4px;border-bottom:1px solid #ddded7;font-size:17px}.row:hover,.tile:hover{transform:translateX(3px)}button{transition:.18s}.row i,.tile i{margin-left:auto;font:22px Arial}.num{font:16px monospace;color:#747775}.row span:nth-child(2){flex:1}em{display:block;font:normal 14px/1.45 Arial;color:#656b67;margin-top:5px}.tile{padding:17px 22px;border:0;border-radius:15px;background:#e1ebe2;margin-bottom:13px}.tile+.tile{background:#f6e0d6}.tile b{font:42px 'Noto Serif CJK JP',serif}.track{height:5px;background:#e6e6df;border-radius:6px;overflow:hidden}.track div{height:100%;background:#cc462d}.sheet{max-width:710px;margin:auto}.sheet h1{font-size:42px}.sheet p{font-size:18px}.box{padding:24px;background:#eeeee7;border-radius:14px;margin:22px 0}.jp{font:26px/2 'Noto Sans CJK JP',sans-serif}rt{font-size:.5em}.answer{display:block;width:100%;background:white;text-align:left;margin:10px 0;padding:18px;border:1px solid #ddd;border-radius:12px;font-size:17px}.answer:hover,.good{background:#deeddf}.bad{background:#f8dcd4}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.grid div{background:#eeeee7;text-align:center;padding:8px;font-size:24px;border-radius:6px}.grid em{margin:0}summary{cursor:pointer}aside h2{margin-bottom:24px}.hero h1{max-width:490px}.sheet small{margin-top:30px}
+@media(max-width:1000px){.hero svg{right:-120px}.columns{gap:28px}.hero{padding:32px}.hero p{max-width:320px}}
+@media(max-width:820px){.columns{grid-template-columns:1fr}.hero{padding:25px 24px 205px}.hero svg{height:230px;right:0}.hero h1,h1,.sheet h1{font-size:36px;letter-spacing:-1px}nav{gap:14px;height:65px}nav button{font-size:12px}.brand{font-size:22px;gap:4px}.brand svg{width:26px}main{padding-top:20px}.line{flex-wrap:wrap;gap:10px}h2{font-size:27px}.hero p{margin:10px 0 18px}.columns{margin-top:28px}.hero svg{mask-image:linear-gradient(transparent,#000 23%)}}
+</style>
+<header><nav></nav></header><main></main>
+<template id="scene">
+<svg viewBox="0 0 820 340" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f6d9bc"/><stop offset="1" stop-color="#ffbb8d"/></linearGradient><linearGradient id="fade"><stop stop-color="#f8e6cc"/><stop offset=".39" stop-color="#f8e6cc" stop-opacity="0"/></linearGradient>
+<filter id="grain"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="car"><rect width="153" height="38" rx="5" fill="#202f36"/><rect width="153" height="33" rx="4" fill="#fff2cd"/><path fill="#dd4729" d="M0 5h153v3H0zm0 18h153v9H0z"/><path stroke="#344854" stroke-width="11" stroke-dasharray="12 3" d="M5 15h143"/><path stroke="#38454a" fill="#f7dbb0" d="M24 31V9h12v22m77 0V9h12v22"/><path stroke="#38454a" stroke-width="7" d="M30 11v9m89-9v9"/></g></defs>
+<path fill="url(#sky)" d="M0 0H820V340H0z"/><circle cx="615" cy="117" r="76" fill="#ee5838"/>
+<path fill="#fff1d7" d="M337 95h150l-52-5-17-8-26 6zm274 39h210v-12l-56-4-21-10-20 8-29 1-12 10zM236 149h179l-57-5-28-9-39 9z"/>
+<path fill="#738999" d="M106 263Q340 221 469 97l40-1Q612 198 802 246z"/><path fill="#fff2de" d="M383 165l86-68 40-1 86 70-62-32 14 20-39-33 8 24-25-26-31 41 9-31-45 36 19-28z"/>
+<path fill="#485f72" d="M488 119l-33 69 36-51 16 36-4-47 46 57-17-32 101 70-42-40 120 57-290 8z"/>
+<path fill="#607978" d="M100 185l150 21 66-7 91 26 104-17 58 16 122-42 65-5 64-31v150H100z"/>
+<path fill="#334f54" d="M145 251l123-29 125 35 120-25 77 13 92-37 44 1 94-26v157H145z"/>
+<path fill="#182f34" d="M200 302H820v38H150z"/><use href="#car" x="295" y="263"/><use href="#car" x="450" y="263"/><use href="#car" x="605" y="263"/>
+<path stroke="#26373a" stroke-width="5" d="M780 340V76M370 320V185M755 101h57M350 200h39M760 126h42"/><path fill="none" stroke="#26373a" d="M0 113Q200 194 370 200Q540 212 780 101L830 69M0 123Q200 209 370 216Q540 231 780 126L830 93M0 193Q360 259 820 233"/>
+<path fill="#142d2f" d="M170 340l105-42 60 9 42-24 23 9 22-3 77 40 105-6 95-23 26-18 31 2 37-39 27-5v100z"/>
+<path filter="url(#grain)" opacity=".16" d="M0 0H820V340H0z"/><path fill="url(#fade)" d="M0 0H820V340H0z"/></svg></template>
+<script>
+const lessons=`
+Introductions|Topic marker は|Pronounce は as wa when it introduces a topic. Finish a polite noun sentence with です. Add か to ask a question.|私[わたし]は学生[がくせい]です。|I’m a student.|Which ending asks a polite question?|ですか|でした|ではありません
+Around campus|に and で|Use に for a destination or a point in time. Use で for the place where you do something. を marks the direct object.|図書館[としょかん]で本[ほん]を読[よ]みます。|I read books at the library.|Where an action takes place • カフェ＿話[はな]します|で|に|を
+Yesterday’s plans|Polite past tense|Change ます to ました for a completed event. Use ませんでした for a past negative. Time words like yesterday stand alone.|昨日[きのう]は学校[がっこう]に行[い]きませんでした。|I didn’t go to school yesterday.|I ate • 食[た]べ＿|ました|ます|ません
+Describing places|い and な adjectives|Keep the final い before a noun. Add な after a な adjective before a noun, but omit it before です. きれい belongs to the な group.|静[しず]かな町[まち]です。|It’s a quiet town.|A beautiful garden • きれい＿庭[にわ]|な|い|だ
+Making requests|The て-form|Add ください to the て-form for a polite request. For ichidan verbs drop る and add て. Godan endings change in groups. う・つ・る → って, む・ぶ・ぬ → んで, く → いて, ぐ → いで, す → して. Exceptions include いく → いって, する → して and くる → きて.|少[すこ]し待[ま]ってください。|Please wait a moment.|Please read • 読[よ]む → ＿ください|読[よ]んで|読[よ]って|読[よ]みて
+A day in sequence|Linking actions|Chain actions in the て-form. The last verb carries the tense. Add から after て to emphasize that the first action finishes before the second.|朝[あさ]ご飯[はん]を食[た]べて、出[で]かけました。|I ate breakfast and went out.|After writing • 書[か]く → ＿から|書[か]いて|書[か]って|書[か]んで
+What’s happening now?|ている and ongoing states|Add います to a て-form for an action in progress. With a change of state it can describe the result. すんでいます means someone lives there.|今[いま]、音楽[おんがく]を聞[き]いています。|I’m listening to music now.|Currently watching • 見[み]る →|見[み]ています|見[み]ました|見[み]ません
+Asking permission|てもいい and てはいけない|Attach もいいですか to the て-form to ask permission. Use てはいけません for a firm prohibition. Keep で if the form ends in で.|写真[しゃしん]を撮[と]ってもいいですか。|May I take a photo?|No swimming • 泳[およ]いで＿|はいけません|もいいです|います
+Talking with friends|Plain negatives|For godan verbs move the last sound to the a row and add ない. Change う to わ first. For ichidan verbs replace る with ない. The irregular forms are しない and こない.|今日[きょう]は何[なに]も買[か]わない。|I’m not buying anything today.|Don’t drink • 飲[の]む →|飲[の]まない|飲[の]みない|飲[の]むない
+Sharing opinions|Plain forms and と思[おも]う|Put a plain clause before と to quote a thought. End a present affirmative noun or な adjective clause with だ. An い adjective needs no だ.|明日[あした]は雨[あめ]だと思[おも]います。|I think it will rain tomorrow.|I think it’s cheap • 安[やす]い＿思[おも]います|と|だと|なと
+Travel memories|たことがある|Change final て or で to た or だ for plain past. Add ことがあります to talk about life experience. Use simple past for a specific trip.|京都[きょうと]に行[い]ったことがあります。|I’ve been to Kyoto.|Have eaten before • 食[た]べる → ＿ことがあります|食[た]べた|食[た]べて|食[た]べない
+Weekend plans|Intentions with つもり|Place a dictionary form before つもりです to express intent. Use a plain negative before it to say you plan to avoid something.|週末[しゅうまつ]に山[やま]に登[のぼ]るつもりです。|I plan to climb a mountain this weekend.|Plan to go • ＿つもりです|行[い]く|行[い]きます|行[い]って
+Skills and abilities|Potential verbs|For godan verbs shift the last syllable to the e row and add る. For ichidan verbs replace る with られる. Use できる for する and こられる for くる. が often marks what you can do.|日本語[にほんご]が話[はな]せます。|I can speak Japanese.|Can swim • 泳[およ]ぐ →|泳[およ]げる|泳[およ]ごう|泳[およ]がない
+Giving reasons|から and ので|Place the reason first. から can sound direct while ので often softens an explanation. Before ので, a present affirmative noun or な adjective takes な.|忙[いそが]しいので、行[い]けません。|I can’t go because I’m busy.|Because it’s quiet • 静[しず]か＿ので|な|だ|の
+Finding the right book|Relative clauses|Put a plain clause immediately before the noun it describes. Mark the subject inside that clause with が. No linking word like “that” is needed.|友達[ともだち]が貸[か]してくれた本[ほん]です。|It’s the book my friend lent me.|The film I saw • 私[わたし]が＿映画[えいが]|見[み]た|見[み]て|見[み]ましたの
+Changing plans|Conditions with たら|Add ら to a plain past form to express “if” or “when.” The past shape here can refer to a future condition. Follow it with the intended response.|雨[あめ]が降[ふ]ったら、家[いえ]にいます。|If it rains, I’ll stay home.|When I arrive • 着[つ]く →|着[つ]いたら|着[つ]いてら|着[つ]くら
+Helping someone|てくれる and てもらう|With てくれる the helper is the subject and the action benefits you or your group. With てもらう the recipient is the subject and に marks the helper.|姉[あね]が手伝[てつだ]ってくれました。|My older sister helped me.|I got my teacher to explain • 先生[せんせい]に説明[せつめい]して＿|もらいました|くれました|います
+A change of habit|ようになる|Use a dictionary or potential form followed by ようになりました for a new habit or ability. Use ようにしています for a conscious ongoing effort.|漢字[かんじ]が読[よ]めるようになりました。|I learned to read kanji.|Became able to write • ＿ようになった|書[か]ける|書[か]いて|書[か]けた
+Unexpected events|Passive voice|For godan verbs add れる to the stem before ない. For ichidan add られる instead. Mark the agent with に. A passive can convey inconvenience.|弟[おとうと]にケーキを食[た]べられました。|My little brother ate my cake on me.|Was called • 呼[よ]ぶ →|呼[よ]ばれた|呼[よ]べた|呼[よ]んだ
+Letting people choose|Causative verbs|Add せる to the godan negative stem or させる to an ichidan stem. The meaning can be permission or compulsion. With a direct object mark the person acting with に.|子供[こども]に野菜[やさい]を食[た]べさせました。|I made the child eat vegetables.|Make someone read • 読[よ]む →|読[よ]ませる|読[よ]まれる|読[よ]める
+Speaking respectfully|Honorific language|Raise the status of someone else’s action with お + ます stem + になる. Some verbs have special forms. いらっしゃる covers going, coming and being present.|先生[せんせい]はもうお帰[かえ]りになりました。|The teacher has already gone home.|Respectfully ask if a guest is here • ＿か|いらっしゃいます|おります|まいります
+Formal introductions|Humble language|Lower your own action toward someone with お + ます stem + する. Use special verbs like うかがう for visiting or asking and もうす for giving your name.|明日[あした]、伺[うかが]います。|I’ll visit tomorrow.|Introduce yourself humbly • さとうと＿|申[もう]します|おっしゃいます|なさいます
+Reading between the lines|わけではない|Attach わけではない to a plain verb or い adjective to reject an inference. It often leaves room for exceptions. With a な adjective keep な.|嫌[きら]いなわけではありません。|It’s not that I dislike it.|いつも行[い]くわけではない means…|I don’t always go|I never go|I always go
+Reading a notice|Deadlines and exceptions|までに sets a deadline. まで describes duration. ただし introduces a restriction or exception that can change what you need to do.|金曜日[きんようび]までに申[もう]し込[こ]んでください。ただし、学生[がくせい]は木曜日[もくようび]までです。|Apply by Friday. Students must apply by Thursday.|Which deadline applies to a student?|Thursday|Friday|Saturday
+`.trim().split('\n').map(x=>x.split('|'))
+const units=['Japanese 1 review','Japanese 2','Intermediate','Beyond intermediate'],bounds=[0,4,12,20,24],main=document.querySelector('main'),nav=document.querySelector('nav')
+let state=JSON.parse(localStorage.michi||'{"done":[],"next":4}'),unit=level(state.next)
+function level(i){return bounds.findLastIndex(n=>n<=i)}
+function save(){localStorage.michi=JSON.stringify(state)}
+const ruby=s=>s.replace(/([一-龯々]+)\[([ぁ-ん]+)\]/g,'<ruby lang="ja">$1<rt>$2</rt></ruby>'),pad=n=>String(n).padStart(2,'0'),btn=(t,f,c='primary')=>`<button class="${c}" onclick="${f}">${t}</button>`,mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},track=(n,d)=>`<div class="track"><div style="width:${100*n/d}%"></div></div>`
+function show(s,page=0,wide=false){
+nav.innerHTML=btn('<svg width="35" height="35" viewBox="-20 -20 40 40">'+Array.from({length:8},(_,i)=>`<ellipse cy="-10" rx="4.4" ry="9" fill="#de4933" transform="rotate(${45*i})"/>`).join('')+'</svg>Michi','home()','brand')+['Lessons','Kana','Placement exam'].map((x,i)=>btn(x,['home()','kana()','exam()'][i],i===page?'on':'')).join('')
+main.innerHTML=ruby(wide?s:'<div class="sheet">'+s+'</div>');scrollTo(0,0)}
+function home(){
+let i=state.next,l=lessons[i]
+show(`<section class="hero">${document.querySelector('#scene').innerHTML}<small>${units[level(i)]} &nbsp; / &nbsp; Lesson ${pad(i+1)}</small><h1>${l[0]}</h1><p>${i===4?'Learn how to use the て-form to ask for help, order at a café, and make polite requests.':l[1]+' · '+l[4]}</p>${btn((state.done.includes(i)?'Review':'Start')+' lesson　 →','lesson('+i+')')}</section>
+<div class="columns"><section><div class="line"><h2>Your lessons</h2><select aria-label="Course level" onchange="unit=+this.value;list()">${units.map((x,j)=>`<option value="${j}" ${unit===j?'selected':''}>${x}</option>`).join('')}</select></div><div id="list"></div></section><aside><h2>Kana practice</h2>${['Hiragana','Katakana'].map((x,j)=>btn('<b lang="ja">'+['あ','ア'][j]+'</b><span>'+x+'<em>Chart & drills</em></span><i>↗</i>','kana('+j+')','tile')).join('')}<br><h3>Find your level</h3><p>Take a short placement exam to choose your starting lesson.</p>${btn('Placement exam　 →','exam()','secondary')}</aside></div>`,0,true);list()}
+function list(){
+let a=bounds[unit],b=bounds[unit+1],n=state.done.filter(i=>i>=a&&i<b).length
+document.querySelector('#list').innerHTML=ruby(track(n,b-a)+`<em>${n} of ${b-a} complete</em>`+lessons.map(([t,d],i)=>i<a||i>=b?'':btn(`<span class="num">${state.done.includes(i)?'✓':pad(i+1)}</span><span>${t}<em>${d}</em></span><i>→</i>`,'lesson('+i+')','row')).join(''))}
+function lesson(i){
+let [t,d,r,j,e]=lessons[i];unit=level(i)
+show(btn('← All lessons','home()','secondary')+`<small>${units[unit]} / ${pad(i+1)}</small><h1>${t}</h1><p><b>${d}</b></p><p>${r}</p><div class="box"><div class="jp" lang="ja">${j}</div>${e}</div><p>Read the example aloud. Cover the Japanese and try saying it again from the English.</p>`+btn('Check understanding　 →','start([question('+i+')],0)'))}
+function question(i){return [lessons[i][5],lessons[i].slice(6),i]}
+function exam(){show('<small>Placement exam</small><h1>Find your starting point</h1><p>Answer 16 questions on kana, grammar and reading. Choose “Unsure” to flag a topic for review. Your first missed grammar or reading question sets your starting lesson. Your completed lessons stay saved.</p>'+btn('Begin exam　 →','placement()')+(state.score?'<p>Last score · '+state.score+'</p>':''),2)}
+function placement(){start([['ぬ',['nu','ne','me']],['シ',['shi','tsu','so']],...[0,1,2,3,4,6,8,10,12,14,15,18,20,23].map(question)],2)}
+let queue,mode,pos,miss,options,script=0
+function start(q,m){queue=q;mode=m;pos=0;miss=[];ask()}
+function ask(){
+if(pos===queue.length)return finish()
+let [q,a]=queue[pos];options=mix(a)
+show(`<small>${['Lesson check','Kana drill','Placement exam'][mode]}　 ${pos+1} / ${queue.length}</small>${track(pos,queue.length)}<p class="jp" lang="ja" style="font-size:${q.length<4?72:26}px">${q}</p>`+options.map((x,j)=>btn(x,'choose('+j+')','answer')).join('')+btn('Unsure','choose(-1)','secondary')+'<div id="feedback" aria-live="polite"></div>',mode)}
+function choose(j){
+let [q,a,i]=queue[pos++],ok=options[j]===a[0]
+if(!ok)miss.push(queue[pos-1])
+if(mode===2)return ask()
+document.querySelectorAll('.sheet button').forEach((b,k)=>{b.disabled=true;b.classList.add(options[k]===a[0]?'good':k===j?'bad':'locked')})
+document.querySelector('#feedback').innerHTML=ruby('<p>'+(ok?'Correct!':'Answer · '+a[0])+'</p>'+(!ok&&mode===0?'<p>'+lessons[i][2]+'</p>':'')+btn('Continue →','ask()'))}
+function finish(){
+let score=queue.length-miss.length+' / '+queue.length,i=queue[0][2]
+if(!mode){
+if(miss.length)return lesson(i)
+if(!state.done.includes(i))state.done.push(i)
+let next=lessons.findIndex((_,k)=>k>i&&!state.done.includes(k))
+state.next=next<0?i:next;unit=level(state.next);save()
+return show('<small>Lesson complete</small><h1>'+lessons[i][0]+' ✓</h1><p>'+lessons[i][4]+'</p>'+(next<0?'':btn('Next lesson →','lesson('+next+')')+' ')+btn('All lessons','home()','secondary'))}
+let s='<small>Results</small><h1>'+score+'</h1>'
+if(mode===2){
+i=miss.find(m=>m[2]!=null)?.[2]??21;state.next=i;state.score=score;unit=level(i);save()
+s+='<p>'+units[unit]+' · '+lessons[i][0]+'</p>'+btn('Start lesson '+pad(i+1),'lesson('+i+')')+(miss.some(m=>m[2]==null)?' '+btn('Review kana','kana()','secondary'):'')
+}else s+='<p>'+btn('Back to kana','kana(script)','secondary')+' '+(miss.length?btn('Retry missed','start(miss,1)'):btn('New drill','drill()'))+'</p>'
+show(s+miss.map(([q,a,k])=>'<div class="box">'+q+'<p>Answer · '+a[0]+'</p>'+(k==null?'':lessons[k][2]+'<p>'+btn(lessons[k][0],'lesson('+k+')','secondary')+'</p>')+'</div>').join(''),mode)}
+const chars=[...'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ'],sounds='a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po'.split(' ')
+;[...'きしちにひみりぎじびぴ'].forEach((x,i)=>[...'ゃゅょ'].forEach((y,j)=>{chars.push(x+y);sounds.push('ky sh ch ny hy my ry gy j by py'.split(' ')[i]+'auo'[j])}))
+let pool,group=0
+function kana(k=0){
+script=k
+show('<div class="line">'+['Hiragana','Katakana'].map((x,i)=>btn(x,'kana('+i+')',i===k?'primary':'secondary')).join('')+'</div><h1>'+['Hiragana','Katakana'][k]+'</h1><p>'+['Use hiragana for particles and word endings. Read ねこ (neko, cat). Small っ adds a beat before a consonant, as in きって (kitte, stamp).','Use katakana for loanwords and emphasis. Read カメラ (kamera, camera). The bar in コーヒー (kōhī, coffee) lengthens each vowel.'][k]+'</p><div class="line"><select aria-label="Kana set" onchange="group=+this.value;chart()">'+['Basic','Voiced','Combinations','All sounds'].map((x,i)=>'<option value="'+i+'" '+(group===i?'selected':'')+'>'+x+'</option>').join('')+'</select>'+btn('10-question drill →','drill()')+'</div><div id="chart"></div>',1);chart()}
+function chart(){
+pool=chars.map((c,i)=>[script?[...c].map(x=>String.fromCharCode(x.charCodeAt(0)+96)).join(''):c,sounds[i]]).slice([0,46,71,0][group],[46,71,104,104][group])
+document.querySelector('#chart').innerHTML='<p>'+['Read each row aloud. を is written wo and usually sounds like o.','Two small strokes voice a sound. A small circle turns the h row into p.','Small ya, yu and yo combine with the preceding kana into one beat.','Practice one row at a time, then try a mixed drill.'][group]+'</p><div class="grid" style="grid-template-columns:repeat('+(group===2?3:5)+',1fr)">'+pool.map(([c,s])=>'<div lang="ja">'+c+'<em>'+s+'</em></div>').join('')+'</div>'}
+function drill(){start(mix(pool).slice(0,10).map(([c,s])=>[c,[s,...mix(new Set(pool.map(x=>x[1]).filter(x=>x!==s))).slice(0,3)]]),1)}
+home()
+</script></html>
