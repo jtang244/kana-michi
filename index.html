@@ -59,18 +59,17 @@ main.innerHTML=ruby(wide?s:'<div class="sheet">'+s+'</div>');scrollTo(0,0)}
 function home(){
 let i=state.next,l=lessons[i]
 show(`<section class="hero">${document.querySelector('#scene').innerHTML}<small>${units[level(i)]} &nbsp; / &nbsp; Lesson ${pad(i+1)}</small><h1>${l[0]}</h1><p>${i===4?'Use the て-form to ask someone to wait, read a passage, or help you out.':l[1]+' · '+l[4]}</p>${btn((state.done.includes(i)?'Review':'Start')+' lesson　 →','lesson('+i+')')}</section>
-<div class="columns"><section><div class="line"><h2>Your lessons</h2><select aria-label="Course level" onchange="unit=+this.value;list()">${units.map((x,j)=>`<option value="${j}" ${unit===j?'selected':''}>${x}</option>`).join('')}</select></div><div id="list"></div></section><aside><h2>Kana practice</h2>${['Hiragana','Katakana'].map((x,j)=>btn('<b lang="ja">'+['あ','ア'][j]+'</b><span>'+x+'<em>Chart & drills</em></span><i>→</i>','kana('+j+')','tile')).join('')}<br><h3>Find your level</h3><p>Take a short placement exam to choose your starting lesson.</p>${btn('Placement exam　 →','exam()','secondary')}</aside></div>`,0,true);list()}
+<div class="columns"><section><div class="line"><h2>Your lessons</h2><select aria-label="Course level" onchange="unit=+this.value;list()">${units.map((x,j)=>`<option value="${j}" ${unit===j?'selected':''}>${x}</option>`).join('')}</select></div><div id="list"></div></section><aside><h2>Kana practice</h2>${['Hiragana','Katakana'].map((x,j)=>btn('<b lang="ja">'+['あ','ア'][j]+'</b><span>'+x+'<em>Chart & drills</em></span><i>→</i>','kana('+j+')','tile')).join('')}<br><h3>Find your level</h3><p>Take a 60-question placement exam to choose your starting lesson.</p>${btn('Placement exam　 →','exam()','secondary')}</aside></div>`,0,true);list()}
 function list(){
 let a=bounds[unit],b=bounds[unit+1],n=state.done.filter(i=>i>=a&&i<b).length
 document.querySelector('#list').innerHTML=ruby(track(n,b-a)+`<em>${n} of ${b-a} complete</em>`+lessons.map(([t,d],i)=>i<a||i>=b?'':btn(`<span class="num">${state.done.includes(i)?'✓':pad(i+1)}</span><span>${t}<em>${d}</em></span><i>→</i>`,'lesson('+i+')','row')).join(''))}
 function lesson(i){
 let [t,d,r,j,e]=lessons[i];unit=level(i)
-show(btn('← All lessons','home()','secondary')+`<small>${units[unit]} / ${pad(i+1)}</small><h1>${t}</h1><p><b>${d}</b></p><p>${r}</p><div class="box"><div class="jp" lang="ja">${j}</div>${e}</div><p>Read the example aloud. Cover the Japanese and try saying it again from the English.</p>`+btn('Check understanding　 →','practice('+i+')'))}
+show(btn('← All lessons','home()','secondary')+`<small>${units[unit]} / ${pad(i+1)}</small><h1>${t}</h1><p><b>${d}</b></p><p>${r}</p><div class="box"><div class="jp" lang="ja">${j}</div>${e}</div><p>Read the example aloud. Cover the Japanese and try saying it again from the English.</p><h3>Vocabulary</h3><p>Say each word, then reveal its meaning.</p>${vocabulary[i].map(([term,meaning])=>'<details style="border-bottom:1px solid #ddd;padding:8px"><summary class="jp" lang="ja">'+term+'</summary><p>'+meaning+'</p></details>').join('')}<br>`+btn('Check understanding　 →','practice('+i+')'))}
 function practice(i){
 let a=lessons[i], first=question(i)
 let translation=['Which sentence means “'+a[4]+ '”?', [a[3],...mix(lessons.filter(l=>l!==a)).slice(0,3).map(l=>l[3])],i]
-let [phrase,meaning,wrong1,wrong2]=words[i]
-start([first,[phrase,[meaning,wrong1,wrong2],i],translation],0)
+start([first,...mix(vocabulary[i].map((_,n)=>wordCheck(i,n))),translation],0)
 }
 const words=`
 学生[がくせい]|student|teacher|classroom
@@ -99,20 +98,91 @@ const words=`
 申[もう]し込[こ]む|to apply|to apologize|to cancel
 `.trim().split('\n').map(x=>x.split('|'))
 function question(i){return [lessons[i][5].replace("{notice}",lessons[i][3]),lessons[i].slice(6),i]}
-function exam(){show('<small>Placement exam</small><h1>Find your starting point</h1><p>Answer 16 questions on kana, grammar and reading. Choose “Unsure” to flag a topic for review. Your first missed grammar or reading question sets your starting lesson. Your completed lessons stay saved.</p>'+btn('Begin exam　 →','placement()')+(state.score?'<p>Last score · '+state.score+'</p>':''),2)}
-function placement(){start([['ぬ',['nu','ne','me']],['シ',['shi','tsu','so']],...[0,1,2,3,4,6,8,10,12,14,15,18,20,23].map(question)],2)}
+const vocabulary=`
+私[わたし]|I|先生[せんせい]|teacher|名前[なまえ]|name|大学[だいがく]|university
+本[ほん]|book|教室[きょうしつ]|classroom|駅[えき]|station|食堂[しょくどう]|cafeteria
+今日[きょう]|today|先週[せんしゅう]|last week|学校[がっこう]|school|一昨日[おととい]|the day before yesterday
+町[まち]|town|庭[にわ]|garden|にぎやか|lively|広[ひろ]い|spacious
+少[すこ]し|a little|見[み]せる|to show|開[あ]ける|to open|閉[し]める|to close
+食[た]べる|to eat|出[で]かける|to go out|起[お]きる|to wake up|着替[きが]える|to change clothes
+聞[き]く|to listen|今[いま]|now|歌[うた]|song|練習[れんしゅう]する|to practice
+撮[と]る|to take a photo|泳[およ]ぐ|to swim|入[はい]る|to enter|使[つか]う|to use
+何[なに]も|nothing (with a negative)|飲[の]む|to drink|売[う]る|to sell|店[みせ]|shop
+雨[あめ]|rain|思[おも]う|to think|安[やす]い|inexpensive|天気[てんき]|weather
+京都[きょうと]|Kyoto|旅行[りょこう]|travel|泊[と]まる|to stay overnight|温泉[おんせん]|hot spring
+山[やま]|mountain|登[のぼ]る|to climb|予定[よてい]|plan|来週[らいしゅう]|next week
+日本語[にほんご]|Japanese language|書[か]く|to write|運転[うんてん]する|to drive|弾[ひ]く|to play a string or keyboard instrument
+用事[ようじ]|errand|仕事[しごと]|work|理由[りゆう]|reason|遅[おく]れる|to be late
+友達[ともだち]|friend|借[か]りる|to borrow|返[かえ]す|to return an item|映画[えいが]|movie
+家[いえ]|home|着[つ]く|to arrive|晴[は]れる|to clear up|中止[ちゅうし]|cancellation
+手伝[てつだ]う|to help|説明[せつめい]する|to explain|妹[いもうと]|my younger sister|兄[あに]|my older brother
+漢字[かんじ]|kanji|毎日[まいにち]|every day|習慣[しゅうかん]|habit|覚[おぼ]える|to memorize
+ケーキ|cake|呼[よ]ぶ|to call|盗[ぬす]む|to steal|壊[こわ]す|to break something
+子供[こども]|child|選[えら]ぶ|to choose|親[おや]|parent|許[ゆる]す|to allow
+お客様[きゃくさま]|guest or customer|もう|already|いらっしゃる|to be present (respectful)|召[め]し上[あ]がる|to eat or drink (respectful)
+申[もう]す|to say (humble)|参[まい]る|to go or come (humble)|拝見[はいけん]する|to look at (humble)|会社[かいしゃ]|company
+いつも|always|必[かなら]ずしも|necessarily (with a negative)|全部[ぜんぶ]|all|苦手[にがて]|poor at
+金曜日[きんようび]|Friday|木曜日[もくようび]|Thursday|ただし|however, with a restriction|締[し]め切[き]り|deadline
+`.trim().split('\n').map((line,i)=>{
+ const fields=line.split('|')
+ return [words[i].slice(0,2),...[0,2,4,6].map(j=>fields.slice(j,j+2))]
+})
+function wordCheck(i,n){
+ const [term,meaning]=vocabulary[i][n]
+ const others=vocabulary[i].filter(([t])=>t!==term)
+ return [term,[meaning,...mix(others).slice(0,3).map(pair=>pair[1])],i,'Vocabulary']
+}
+const readings=`
+1|昼[ひる]は食堂[しょくどう]で食[た]べます。そのあと、図書館[としょかん]で勉強[べんきょう]します。<br>どこで勉強[べんきょう]しますか。|図書館[としょかん]|食堂[しょくどう]|駅[えき]
+5|朝[あさ]ご飯[はん]を食[た]べてから、シャワーを浴[あ]びて、学校[がっこう]に行[い]きます。<br>まず何[なに]をしますか。|朝[あさ]ご飯[はん]を食[た]べます|シャワーを浴[あ]びます|学校[がっこう]に行[い]きます
+7|ここで写真[しゃしん]を撮[と]ってもいいですが、フラッシュは使[つか]ってはいけません。<br>どれができますか。|フラッシュなしで撮[と]る|フラッシュを使[つか]って撮[と]る|どちらもできない
+15|雨[あめ]が降[ふ]ったら映画[えいが]を見[み]ます。晴[は]れたら山[やま]に登[のぼ]ります。<br>晴[は]れたら何[なに]をしますか。|山[やま]に登[のぼ]る|映画[えいが]を見[み]る|家[いえ]で休[やす]む
+16|私[わたし]は姉[あね]に日本語[にほんご]を教[おし]えてもらいました。<br>教[おし]えたのはだれですか。|姉[あね]|私[わたし]|弟[おとうと]
+22|肉[にく]が嫌[きら]いなわけではない。ただ、今日[きょう]は魚[さかな]が食[た]べたい。<br>今日[きょう]は何[なに]を食[た]べたいですか。|魚[さかな]|肉[にく]|野菜[やさい]
+`.trim().split('\n').map(line=>{let [i,q,...a]=line.split('|');return [q,a,+i,'Reading']})
+function exam(){
+ const resume=state.draft?btn('Resume · '+(state.draft.pos+1)+' / 60','placement(true)')+' ':''
+ show('<small>Placement exam</small><h1>Find your starting point</h1><p>60 questions · 6 kana, 24 vocabulary, 23 grammar and 7 reading.</p><p>Choose “Unsure” to flag an item. Your answers save on this device. Aim for 75% in each course level. Kana is scored separately.</p>'+resume+btn(resume?'Start over':'Begin exam →','placement()',resume?'secondary':'primary')+(state.score?'<p>Last score · '+state.score+'</p>':''),2)
+}
+function placement(resume=false){
+ if(resume){
+  mode=2;queue=state.draft.queue;pos=state.draft.pos;miss=state.draft.errors.map(j=>queue[j]);return ask()
+ }
+ const q=[['ぬ','nu','ne','me'],['きょ','kyo','kyō','kiyo'],['まって','matte','mate','matsu'],['シ','shi','tsu','so'],['ツ','tsu','shi','n'],['チョコ','choko','chouko','chiyoko']].map(([c,...a])=>[c,a,null,'Kana'])
+ for(let u=0;u<4;u++){
+  for(let i=bounds[u];i<bounds[u+1];i++)q.push(wordCheck(i,0))
+  for(let i=bounds[u];i<bounds[u+1];i++)q.push([...question(i),i===23?'Reading':'Grammar'])
+  q.push(...readings.filter(r=>level(r[2])===u))
+ }
+ start(q,2)
+}
+function placementResult(){
+ const stats=filter=>{
+  const items=queue.filter(filter)
+  return [items.length-items.filter(x=>miss.includes(x)).length,items.length]
+ }
+ const scores=units.map((_,u)=>stats(x=>x[2]!=null&&level(x[2])===u))
+ const weak=scores.findIndex(([n,total])=>n/total<.75)
+ const gaps=miss.filter(x=>x[2]!=null).map(x=>x[2]).sort((a,b)=>a-b)
+ const next=weak<0?(gaps.filter(i=>i>=4).at(-1)??23):gaps.find(i=>level(i)===weak)
+ const row=(label,[n,total])=>'<div class="line">'+label+'<b>'+n+' / '+total+'</b></div>'+track(n,total)+'<br>'
+ return [next,'<h3>By skill</h3><br>'+['Kana','Vocabulary','Grammar','Reading'].map(skill=>row(skill,stats(x=>x[3]===skill))).join('')+'<h3>By level</h3><br>'+scores.map((pair,u)=>row(units[u],pair)).join('')+'<p>'+(weak<0?'You passed all four levels. Review the suggested topic or choose any lesson. Earlier gaps are listed below.':'Start with the earliest missed topic in the first level below 75%.')+'</p>']
+}
 let queue,mode,pos,miss,options,script=0
 function start(q,m){queue=q;mode=m;pos=0;miss=[];ask()}
 function ask(){
 if(pos===queue.length)return finish()
-let [q,a]=queue[pos];options=mix(a)
-show(`<small>${['Lesson check','Kana drill','Placement exam'][mode]}　 ${pos+1} / ${queue.length}</small>${track(pos,queue.length)}<p class="jp" lang="ja" style="font-size:${q.length<4?72:26}px">${q}</p>`+options.map((x,j)=>btn(x,'choose('+j+')','answer')).join('')+btn('Unsure','choose(-1)','secondary')+'<div id="feedback" aria-live="polite"></div>',mode)}
+if(mode===2){
+ state.draft={queue,pos,errors:miss.map(x=>queue.indexOf(x))};save()
+}
+let [q,a,topic,skill]=queue[pos];options=mix(a)
+show(`<small>${['Lesson check','Kana drill',skill][mode]}　 ${pos+1} / ${queue.length}</small>${track(pos,queue.length)}${mode===2?'<em>'+(topic==null?'Kana review':units[level(topic)])+' · Saved on this device</em>':''}<p class="jp" lang="ja" style="font-size:${q.length<4?72:26}px">${q}</p>`+options.map((x,j)=>btn(x,'choose('+j+')','answer')).join('')+btn('Unsure','choose(-1)','secondary')+'<div id="feedback" aria-live="polite"></div>',mode)}
 function choose(j){
 let [q,a,i]=queue[pos++],ok=options[j]===a[0]
 if(!ok)miss.push(queue[pos-1])
 if(mode===2)return ask()
 document.querySelectorAll('.sheet button').forEach((b,k)=>{b.disabled=true;b.classList.add(options[k]===a[0]?'good':k===j?'bad':'locked')})
-document.querySelector('#feedback').innerHTML=ruby('<p>'+(ok?'Correct!':'Answer · '+a[0])+'</p>'+(!ok&&mode===0?'<p>'+lessons[i][2]+'</p>':'')+btn('Continue →','ask()'))}
+document.querySelector('#feedback').innerHTML=ruby('<p>'+(ok?'Correct!':'Answer · '+a[0])+'</p>'+(!ok&&mode===0&&queue[pos-1][3]!=='Vocabulary'?'<p>'+lessons[i][2]+'</p>':'')+btn('Continue →','ask()'))}
 function finish(){
 let score=queue.length-miss.length+' / '+queue.length,i=queue[0][2]
 if(!mode){
@@ -123,10 +193,10 @@ state.next=next<0?i:next;unit=level(state.next);save()
 return show('<small>Lesson complete</small><h1>'+lessons[i][0]+' ✓</h1><p>'+lessons[i][4]+'</p>'+(next<0?'':btn('Next lesson →','lesson('+next+')')+' ')+btn('All lessons','home()','secondary'))}
 let s='<small>Results</small><h1>'+score+'</h1>'
 if(mode===2){
-i=miss.find(m=>m[2]!=null)?.[2]??22;state.next=i;state.score=score;unit=level(i);save()
+const [next,report]=placementResult();i=next;s+=report;delete state.draft;state.next=i;state.score=score;unit=level(i);save()
 s+='<p>'+units[unit]+' · '+lessons[i][0]+'</p>'+btn('Start lesson '+pad(i+1),'lesson('+i+')')+(miss.some(m=>m[2]==null)?' '+btn('Review kana','kana()','secondary'):'')
 }else s+='<p>'+btn('Back to kana','kana(script)','secondary')+' '+(miss.length?btn('Retry missed','start(miss,1)'):btn('New drill','drill()'))+'</p>'
-show(s+miss.map(([q,a,k])=>'<div class="box">'+q+'<p>Answer · '+a[0]+'</p>'+(k==null?'':lessons[k][2]+'<p>'+btn(lessons[k][0],'lesson('+k+')','secondary')+'</p>')+'</div>').join(''),mode)}
+show(s+miss.map(([q,a,k,skill])=>'<div class="box">'+q+'<p>Answer · '+a[0]+'</p>'+(k==null?'':(skill==='Vocabulary'?'':lessons[k][2])+'<p>'+btn(lessons[k][0],'lesson('+k+')','secondary')+'</p>')+'</div>').join(''),mode)}
 const chars=[...'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ'],sounds='a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po'.split(' ')
 ;[...'きしちにひみりぎじびぴ'].forEach((x,i)=>[...'ゃゅょ'].forEach((y,j)=>{chars.push(x+y);sounds.push('ky sh ch ny hy my ry gy j by py'.split(' ')[i]+'auo'[j])}))
 let pool,group=0
