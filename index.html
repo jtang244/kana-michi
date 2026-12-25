@@ -4,6 +4,20 @@
 @media(max-width:1000px){.hero svg{right:-120px}.columns{gap:28px}.hero{padding:32px}.hero p{max-width:320px}}
 @media(min-width:821px){.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f8e6cc 31%,transparent 58%)}}
 @media(max-width:820px){.columns{grid-template-columns:1fr}.hero{padding:25px 24px 205px}.hero svg{height:230px;right:-14px}.hero h1,h1,.sheet h1{font-size:36px;letter-spacing:-1px}nav{gap:14px;height:65px}nav button{font-size:12px}.brand{font-size:22px;gap:4px}.brand svg{width:26px}main{padding-top:20px}.line{flex-wrap:wrap;gap:10px}h2{font-size:27px}.hero p{margin:10px 0 18px}.columns{margin-top:28px}.hero svg{mask-image:linear-gradient(transparent,#000 23%)}}
+.dictionary{max-width:900px;margin:auto}
+.tools,.entry{display:grid;grid-template-columns:2fr 1.5fr 1fr;gap:14px;align-items:center}
+.tools{margin:26px 0 18px}
+.tools>*{width:100%;min-width:0;background:white;padding:13px 16px;border:1px solid #d6d7d1;border-radius:24px;color:inherit}
+.tools input{font-size:16px}
+.entry{border-top:1px solid #ddded7;padding:11px 0;grid-template-columns:1fr 1.3fr auto}
+.entry button{color:#a33726;padding:10px 0}
+@media(max-width:700px){
+.tools{grid-template-columns:1.4fr 1fr;gap:8px}.tools input{grid-column:1/-1}
+.tools select{padding:11px 8px}
+.entry{grid-template-columns:1fr auto;gap:0 12px}.entry button{grid-column:2;grid-row:1/3}.entry .jp{font-size:22px}
+nav{width:96%;gap:8px;justify-content:space-between}.brand{margin-right:0}
+}
+@media(max-width:380px){.brand svg{display:none}nav{gap:4px}.brand{font-size:18px}}
 </style>
 <header><nav></nav></header><main></main>
 <template id="scene">
@@ -54,7 +68,8 @@ function level(i){return bounds.findLastIndex(n=>n<=i)}
 function save(){localStorage.michi=JSON.stringify(state)}
 const ruby=s=>s.replace(/([一-龯々]+)\[([ぁ-ん]+)\]/g,'<ruby lang="ja">$1<rt>$2</rt></ruby>'),pad=n=>String(n).padStart(2,'0'),btn=(t,f,c='primary')=>`<button class="${c}" onclick="${f}">${t}</button>`,mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},track=(n,d)=>`<div class="track"><div style="width:${100*n/d}%"></div></div>`
 function show(s,page=0,wide=false){
-nav.innerHTML=btn('<svg width="35" height="35" viewBox="-20 -20 40 40">'+Array.from({length:8},(_,i)=>`<ellipse cy="-10" rx="4.4" ry="9" fill="#de4933" transform="rotate(${45*i})"/>`).join('')+'</svg>Michi','home()','brand')+['Lessons','Kana','Placement exam'].map((x,i)=>btn(x,['home()','kana()','exam()'][i],i===page?'on':'')).join('')
+if(page===3||location.hash==='#vocab')history.replaceState(null,'',location.pathname+location.search+(page===3?'#vocab':''))
+nav.innerHTML=btn('<svg width="35" height="35" viewBox="-20 -20 40 40">'+Array.from({length:8},(_,i)=>`<ellipse cy="-10" rx="4.4" ry="9" fill="#de4933" transform="rotate(${45*i})"/>`).join('')+'</svg>Michi','home()','brand')+['Lessons','Kana','Placement exam','Vocab'].map((x,i)=>btn(x,['home()','kana()','exam()','vocab()'][i],i===page?'on':'')).join('')
 main.innerHTML=ruby(wide?s:'<div class="sheet">'+s+'</div>');scrollTo(0,0)}
 function home(){
 let i=state.next,l=lessons[i]
@@ -127,6 +142,36 @@ const vocabulary=`
  const fields=line.split('|')
  return [words[i].slice(0,2),...[0,2,4,6].map(j=>fields.slice(j,j+2))]
 })
+const normalizeTerm=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
+const entries=vocabulary.flatMap((pairs,i)=>pairs.map(([term,meaning])=>{
+ const reading=normalizeTerm(term.replace(/([一-龯々]+)\[([ぁ-ん]+)\]/g,'$2'))
+ const spelling=term.replace(/\[[^\]]+\]/g,'')
+ return {term,meaning,i,reading,index:normalizeTerm([spelling,reading,meaning].join(' '))}
+}))
+let filters={text:'',lesson:'',sort:'course'}
+function vocab(){
+ show(`<section class="dictionary"><small>Study reference</small><h1>Vocabulary</h1>
+ <div class="tools">
+ <input type="search" aria-label="Search vocabulary" placeholder="Japanese, kana or English" oninput="filters.text=this.value;renderWords()">
+ <select aria-label="Filter by lesson" onchange="filters.lesson=this.value;renderWords()"><option value="">All lessons</option>${lessons.map(([name],i)=>`<option value="${i}">${pad(i+1)} · ${name}</option>`).join('')}</select>
+ <select aria-label="Sort vocabulary" onchange="filters.sort=this.value;renderWords()"><option value="course">Lesson order</option><option value="kana">あ → ん</option><option value="english">English A–Z</option></select>
+ </div><div class="line"><em id="count" role="status"></em><button onclick="filters={text:'',lesson:'',sort:'course'};vocab()">Clear filters</button></div>
+ <div id="results"></div></section>`,3,true)
+ const controls=main.querySelectorAll('.tools > *')
+ controls[0].value=filters.text
+ controls[1].value=filters.lesson
+ controls[2].value=filters.sort
+ renderWords()
+}
+function renderWords(){
+ const query=normalizeTerm(filters.text.trim())
+ const rows=entries.filter(e=>(filters.lesson===''||e.i===+filters.lesson)&&e.index.includes(query))
+ if(filters.sort==='kana')rows.sort((a,b)=>a.reading.localeCompare(b.reading,'ja'))
+ if(filters.sort==='english')rows.sort((a,b)=>a.meaning.localeCompare(b.meaning,'en'))
+ document.querySelector('#count').textContent=rows.length+' of '+entries.length+' entries'
+ document.querySelector('#results').innerHTML=rows.length?ruby(rows.map(({term,meaning,i})=>
+ `<div class="entry"><span lang="ja" class="jp">${term}</span><span>${meaning}</span><button onclick="lesson(${i})" title="${lessons[i][0]}">Lesson ${pad(i+1)} →</button></div>`).join('')):'<p>No matches. Try another spelling or clear the filters.</p>'
+}
 function wordCheck(i,n){
  const [term,meaning]=vocabulary[i][n]
  const others=vocabulary[i].filter(([t])=>t!==term)
@@ -207,5 +252,6 @@ function chart(){
 pool=chars.map((c,i)=>[script?[...c].map(x=>String.fromCharCode(x.charCodeAt(0)+96)).join(''):c,sounds[i]]).slice([0,46,71,0][group],[46,71,104,104][group])
 document.querySelector('#chart').innerHTML='<p>'+['Read each row aloud. を is written wo and usually sounds like o.','Two small strokes voice a sound. A small circle turns the h row into p.','Small ya, yu and yo combine with the preceding kana into one beat.','Practice one row at a time, then try a mixed drill.'][group]+'</p><div class="grid" style="grid-template-columns:repeat('+(group===2?3:5)+',1fr)">'+pool.map(([c,s])=>'<div lang="ja">'+c+'<em>'+s+'</em></div>').join('')+'</div>'}
 function drill(){start(mix(pool).slice(0,10).map(([c,s])=>[c,[s,...mix(new Set(pool.map(x=>x[1]).filter(x=>x!==s))).slice(0,3)]]),1)}
-home()
+window.addEventListener('hashchange',()=>location.hash==='#vocab'?vocab():home())
+location.hash==='#vocab'?vocab():home()
 </script></html>
