@@ -1,0 +1,57 @@
+.menu,.quick{display:none}
+nav{gap:clamp(14px,2.4vw,32px)}
+.dailyBanner{background:#e3ece4;border:0;padding:19px 26px;border-radius:16px;margin:20px 0}
+.daytop,.sheet .sub{font-size:15px;color:#606762}
+.lessonFocus{background:#f6e7d6;line-height:1.85}
+.lessonFocus h2{line-height:1.9;letter-spacing:0}
+.dayWord{padding:18px 0;border-bottom:1px solid #dadbd4}
+.dayWord summary,.lessonFocus summary{font:600 14px/44px Arial;color:#943628}
+.lessonFocus .sample{border-top:1px solid #dbccbc;padding-top:16px;margin-bottom:0}
+.dayWord em{line-height:1.8}
+#feedback{padding-bottom:32px}
+@media(max-width:900px){
+ nav{display:flex;height:auto;min-height:68px;flex-wrap:wrap;justify-content:space-between;gap:0;width:90%;padding:10px 0}
+ nav .brand{font-size:25px;margin:0 auto 0 0}
+ nav .brand svg{display:block;width:30px}
+ nav button:not(.brand){display:none;font-size:16px;height:auto;min-height:48px}
+ nav button.menu{display:block;padding:0 12px;font-size:15px}
+ nav.expanded button:not(.brand,.menu){display:block;flex:1 0 100%;text-align:left;padding:14px;border-top:1px solid #e4e3da}
+ nav.expanded .on{box-shadow:none;background:#f6ede5}
+ nav button:not(.brand).quick{display:block;font-size:15px;color:#ad3825;margin-right:12px;padding:0 8px}
+ nav.expanded button.quick{display:none}
+ main{padding:24px 0 68px}
+ button,select,summary{min-height:46px;touch-action:manipulation}
+ .sheet p{font-size:17px;line-height:1.8;margin:20px 0}
+ .sheet .jp, .sample div,.entry .jp{line-height:2.15;letter-spacing:.01em}
+ .sheet small{line-height:1.6;margin:22px 0 12px}
+ .box{padding:20px;margin:26px 0}
+ .box small{margin-top:0}
+ .sheet h1,h1{font-size:35px;line-height:1.2}
+ .sheet h3{line-height:1.4}
+ .answer{font-size:17px;padding:16px;line-height:1.8;margin:14px 0}
+ .primary,.secondary{font-size:15px;padding:14px 18px;margin:4px 0}
+ .tabs button{padding:12px 6px;min-width:44px}
+ .row{padding:22px 4px;gap:14px}
+ .row em{font-size:15px;line-height:1.55}
+ .dailyBanner{padding:18px 20px}
+ .tools{gap:12px;margin:24px 0}
+ .tools select,select{font-size:16px}
+ .entry{padding:18px 0;line-height:1.7}
+ .entry .jp{font-size:23px}
+ .extra{padding:18px 14px}
+ .grid{gap:7px}
+ .grid div{padding:10px 2px;font-size:21px}
+ .grid em{font-size:13px;margin-top:4px}
+ .sheet .line{gap:12px;flex-wrap:wrap}
+ .line select{max-width:100%}
+}
+@media(max-width:480px){
+ .sheet .primary:not(.tabs button),.sheet>.secondary:not(:first-child){width:100%;margin:6px 0}
+ .sheet .line>button{flex:1;width:auto}
+ .hero{padding:24px 20px 178px}
+ .hero svg{height:200px}
+ .hero h1{font-size:32px}
+ .columns{margin-top:34px}
+ .tools select{font-size:15px}
+ .sheet .box{padding:18px}
+}

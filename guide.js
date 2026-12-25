@@ -143,7 +143,7 @@ function record(item,ok){
  let old=log.items.find(a=>a[0]===item[0]&&a[1][0]===item[1][0])
  if(!ok){
   log.wrong++
-  if(!old){old=[item[0],item[1],null,type,mode===3?item[4]||'':'',0];log.items.push(old)}
+  if(!old){old=[item[0],item[1],null,type,(mode===3||mode===5)?item[4]||'':'',0];log.items.push(old)}
   old[5]++
  }else if(old)old[5]=Math.max(0,old[5]-1)
  log.items.sort((a,b)=>b[5]-a[5]);log.items=log.items.slice(0,type==='Kana'?208:80)
