@@ -18,6 +18,9 @@
 nav{width:96%;gap:8px;justify-content:space-between}.brand{margin-right:0}
 }
 @media(max-width:380px){.brand svg{display:none}nav{gap:4px}.brand{font-size:18px}}
+
+.tabs{display:flex;gap:7px;margin:26px 0;flex-wrap:wrap}.tabs button{flex:1;padding:13px 9px}.credit,.sheet .credit{font:13px/1.6 Arial;color:#58605a;margin-top:32px}a{color:#a33726}.entry b{font:600 12px Arial;color:#a33726}.entry .jp{font-size:21px;line-height:1.9}#items summary{list-style:none}#items summary:hover{background:#f0efe9}.extra{padding:14px 18px;background:#eeeee7;border-radius:10px;line-height:2}.sample{margin:14px 0;font-size:15px}.sample div{font-size:19px;line-height:2}.sample a{font-size:12px}.sheet,.entry,.answer{overflow-wrap:anywhere}.answer{line-height:1.7}.grid{margin-top:18px}.sheet .row{justify-content:space-between}.sheet .row span:nth-child(2){text-align:right}
+@media(max-width:700px){nav{display:grid;grid-template-columns:repeat(6,1fr);gap:0;height:92px;width:96%}.brand{grid-column:1/-1;justify-self:center;margin:0}.brand svg{display:block}nav button{font-size:12px}.entry b{grid-column:2;grid-row:1/3}.grid div{padding:4px}.grid em{font-size:11px}.entry{grid-template-columns:minmax(0,1fr) auto}}
 </style>
 <header><nav></nav></header><main></main>
 <template id="scene">
@@ -68,13 +71,13 @@ function level(i){return bounds.findLastIndex(n=>n<=i)}
 function save(){localStorage.michi=JSON.stringify(state)}
 const ruby=s=>s.replace(/([一-龯々]+)\[([ぁ-ん]+)\]/g,'<ruby lang="ja">$1<rt>$2</rt></ruby>'),pad=n=>String(n).padStart(2,'0'),btn=(t,f,c='primary')=>`<button class="${c}" onclick="${f}">${t}</button>`,mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},track=(n,d)=>`<div class="track"><div style="width:${100*n/d}%"></div></div>`
 function show(s,page=0,wide=false){
-if(page===3||location.hash==='#vocab')history.replaceState(null,'',location.pathname+location.search+(page===3?'#vocab':''))
-nav.innerHTML=btn('<svg width="35" height="35" viewBox="-20 -20 40 40">'+Array.from({length:8},(_,i)=>`<ellipse cy="-10" rx="4.4" ry="9" fill="#de4933" transform="rotate(${45*i})"/>`).join('')+'</svg>Michi','home()','brand')+['Lessons','Kana','Placement exam','Vocab'].map((x,i)=>btn(x,['home()','kana()','exam()','vocab()'][i],i===page?'on':'')).join('')
+history.replaceState(null,'',location.pathname+location.search+['','#kana','#exams','#vocab','#jlpt','#review'][page])
+nav.innerHTML=btn('<svg width="35" height="35" viewBox="-20 -20 40 40">'+Array.from({length:8},(_,i)=>`<ellipse cy="-10" rx="4.4" ry="9" fill="#de4933" transform="rotate(${45*i})"/>`).join('')+'</svg>Michi','home()','brand')+['Lessons','Kana','Exams','Vocab','JLPT','Review'].map((x,i)=>btn(x,['home()','kana()','exam()','vocab()','guide()','review()'][i],i===page?'on':'')).join('')
 main.innerHTML=ruby(wide?s:'<div class="sheet">'+s+'</div>');scrollTo(0,0)}
 function home(){
 let i=state.next,l=lessons[i]
 show(`<section class="hero">${document.querySelector('#scene').innerHTML}<small>${units[level(i)]} &nbsp; / &nbsp; Lesson ${pad(i+1)}</small><h1>${l[0]}</h1><p>${i===4?'Use the て-form to ask someone to wait, read a passage, or help you out.':l[1]+' · '+l[4]}</p>${btn((state.done.includes(i)?'Review':'Start')+' lesson　 →','lesson('+i+')')}</section>
-<div class="columns"><section><div class="line"><h2>Your lessons</h2><select aria-label="Course level" onchange="unit=+this.value;list()">${units.map((x,j)=>`<option value="${j}" ${unit===j?'selected':''}>${x}</option>`).join('')}</select></div><div id="list"></div></section><aside><h2>Kana practice</h2>${['Hiragana','Katakana'].map((x,j)=>btn('<b lang="ja">'+['あ','ア'][j]+'</b><span>'+x+'<em>Chart & drills</em></span><i>→</i>','kana('+j+')','tile')).join('')}<br><h3>Find your level</h3><p>Take a 60-question placement exam to choose your starting lesson.</p>${btn('Placement exam　 →','exam()','secondary')}</aside></div>`,0,true);list()}
+<div class="columns"><section><div class="line"><h2>Your lessons</h2><select aria-label="Course level" onchange="unit=+this.value;list()">${units.map((x,j)=>`<option value="${j}" ${unit===j?'selected':''}>${x}</option>`).join('')}</select></div><div id="list"></div></section><aside><div class="line"><h2 style="margin:0">JLPT N5–N1</h2></div><p>Explore 7,808 words, 2,383 kanji and 526 grammar patterns.</p>${btn('Study guide →','guide()','secondary')}<br><br><h2>Kana practice</h2>${['Hiragana','Katakana'].map((x,j)=>btn('<b lang="ja">'+['あ','ア'][j]+'</b><span>'+x+'<em>Chart & drills</em></span><i>→</i>','kana('+j+')','tile')).join('')}<br><h3>Find your level</h3><p>Take a 60-question placement exam to find your JLPT study level.</p>${btn('Placement exam　 →','exam()','secondary')}</aside></div>`,0,true);list()}
 function list(){
 let a=bounds[unit],b=bounds[unit+1],n=state.done.filter(i=>i>=a&&i<b).length
 document.querySelector('#list').innerHTML=ruby(track(n,b-a)+`<em>${n} of ${b-a} complete</em>`+lessons.map(([t,d],i)=>i<a||i>=b?'':btn(`<span class="num">${state.done.includes(i)?'✓':pad(i+1)}</span><span>${t}<em>${d}</em></span><i>→</i>`,'lesson('+i+')','row')).join(''))}
@@ -148,30 +151,6 @@ const entries=vocabulary.flatMap((pairs,i)=>pairs.map(([term,meaning])=>{
  const spelling=term.replace(/\[[^\]]+\]/g,'')
  return {term,meaning,i,reading,index:normalizeTerm([spelling,reading,meaning].join(' '))}
 }))
-let filters={text:'',lesson:'',sort:'course'}
-function vocab(){
- show(`<section class="dictionary"><small>Study reference</small><h1>Vocabulary</h1>
- <div class="tools">
- <input type="search" aria-label="Search vocabulary" placeholder="Japanese, kana or English" oninput="filters.text=this.value;renderWords()">
- <select aria-label="Filter by lesson" onchange="filters.lesson=this.value;renderWords()"><option value="">All lessons</option>${lessons.map(([name],i)=>`<option value="${i}">${pad(i+1)} · ${name}</option>`).join('')}</select>
- <select aria-label="Sort vocabulary" onchange="filters.sort=this.value;renderWords()"><option value="course">Lesson order</option><option value="kana">あ → ん</option><option value="english">English A–Z</option></select>
- </div><div class="line"><em id="count" role="status"></em><button onclick="filters={text:'',lesson:'',sort:'course'};vocab()">Clear filters</button></div>
- <div id="results"></div></section>`,3,true)
- const controls=main.querySelectorAll('.tools > *')
- controls[0].value=filters.text
- controls[1].value=filters.lesson
- controls[2].value=filters.sort
- renderWords()
-}
-function renderWords(){
- const query=normalizeTerm(filters.text.trim())
- const rows=entries.filter(e=>(filters.lesson===''||e.i===+filters.lesson)&&e.index.includes(query))
- if(filters.sort==='kana')rows.sort((a,b)=>a.reading.localeCompare(b.reading,'ja'))
- if(filters.sort==='english')rows.sort((a,b)=>a.meaning.localeCompare(b.meaning,'en'))
- document.querySelector('#count').textContent=rows.length+' of '+entries.length+' entries'
- document.querySelector('#results').innerHTML=rows.length?ruby(rows.map(({term,meaning,i})=>
- `<div class="entry"><span lang="ja" class="jp">${term}</span><span>${meaning}</span><button onclick="lesson(${i})" title="${lessons[i][0]}">Lesson ${pad(i+1)} →</button></div>`).join('')):'<p>No matches. Try another spelling or clear the filters.</p>'
-}
 function wordCheck(i,n){
  const [term,meaning]=vocabulary[i][n]
  const others=vocabulary[i].filter(([t])=>t!==term)
@@ -185,10 +164,6 @@ const readings=`
 16|私[わたし]は姉[あね]に日本語[にほんご]を教[おし]えてもらいました。<br>教[おし]えたのはだれですか。|姉[あね]|私[わたし]|弟[おとうと]
 22|肉[にく]が嫌[きら]いなわけではない。ただ、今日[きょう]は魚[さかな]が食[た]べたい。<br>今日[きょう]は何[なに]を食[た]べたいですか。|魚[さかな]|肉[にく]|野菜[やさい]
 `.trim().split('\n').map(line=>{let [i,q,...a]=line.split('|');return [q,a,+i,'Reading']})
-function exam(){
- const resume=state.draft?btn('Resume · '+(state.draft.pos+1)+' / 60','placement(true)')+' ':''
- show('<small>Placement exam</small><h1>Find your starting point</h1><p>60 questions · 6 kana, 24 vocabulary, 23 grammar and 7 reading.</p><p>Choose “Unsure” to flag an item. Your answers save on this device. Aim for 75% in each course level. Kana is scored separately.</p>'+resume+btn(resume?'Start over':'Begin exam →','placement()',resume?'secondary':'primary')+(state.score?'<p>Last score · '+state.score+'</p>':''),2)
-}
 function placement(resume=false){
  if(resume){
   mode=2;queue=state.draft.queue;pos=state.draft.pos;miss=state.draft.errors.map(j=>queue[j]);return ask()
@@ -217,18 +192,22 @@ let queue,mode,pos,miss,options,script=0
 function start(q,m){queue=q;mode=m;pos=0;miss=[];ask()}
 function ask(){
 if(pos===queue.length)return finish()
+if(mode===3&&!testLevel){state.paper={queue,pos,errors:miss.map(x=>queue.indexOf(x))};save()}
 if(mode===2){
  state.draft={queue,pos,errors:miss.map(x=>queue.indexOf(x))};save()
 }
 let [q,a,topic,skill]=queue[pos];options=mix(a)
-show(`<small>${['Lesson check','Kana drill',skill][mode]}　 ${pos+1} / ${queue.length}</small>${track(pos,queue.length)}${mode===2?'<em>'+(topic==null?'Kana review':units[level(topic)])+' · Saved on this device</em>':''}<p class="jp" lang="ja" style="font-size:${q.length<4?72:26}px">${q}</p>`+options.map((x,j)=>btn(x,'choose('+j+')','answer')).join('')+btn('Unsure','choose(-1)','secondary')+'<div id="feedback" aria-live="polite"></div>',mode)}
+const hint=mode===3?'<em>'+({Kana:'Choose the reading.',Reading:'Read the passage and answer the question.',Grammar:'Choose the meaning of the pattern.',Kanji:'Choose the meaning of the character.',Vocabulary:'Choose the meaning of the word.','Sentence meaning':'Choose the closest translation.'}[skill])+(testLevel?'':' · Saved on this device')+'</em>':''
+show(`<small>${['Lesson check','Kana drill',skill,(topic?'N'+topic+' · ':'')+skill,'Review · '+skill][mode]}　 ${pos+1} / ${queue.length}</small>${track(pos,queue.length)}${hint}${mode===2?'<em>'+(topic==null?'Kana review':units[level(topic)])+' · Saved on this device</em>':''}<p class="jp" lang="ja" style="font-size:${q.length<4?64:23}px">${q}</p>`+options.map((x,j)=>btn(x,'choose('+j+')','answer')).join('')+btn('Unsure','choose(-1)','secondary')+'<div id="feedback" aria-live="polite"></div>',mode)}
 function choose(j){
 let [q,a,i]=queue[pos++],ok=options[j]===a[0]
+record(queue[pos-1],ok)
 if(!ok)miss.push(queue[pos-1])
-if(mode===2)return ask()
+if(mode===2||mode===3)return ask()
 document.querySelectorAll('.sheet button').forEach((b,k)=>{b.disabled=true;b.classList.add(options[k]===a[0]?'good':k===j?'bad':'locked')})
 document.querySelector('#feedback').innerHTML=ruby('<p>'+(ok?'Correct!':'Answer · '+a[0])+'</p>'+(!ok&&mode===0&&queue[pos-1][3]!=='Vocabulary'?'<p>'+lessons[i][2]+'</p>':'')+btn('Continue →','ask()'))}
 function finish(){
+if(mode>=3)return results()
 let score=queue.length-miss.length+' / '+queue.length,i=queue[0][2]
 if(!mode){
 if(miss.length)return show('<small>Lesson review</small><h1>'+score+'</h1><p>Practice the missed items to finish this lesson.</p>'+btn('Retry missed','start(miss,0)')+' '+btn('Read lesson','lesson('+i+')','secondary'))
@@ -252,6 +231,10 @@ function chart(){
 pool=chars.map((c,i)=>[script?[...c].map(x=>String.fromCharCode(x.charCodeAt(0)+96)).join(''):c,sounds[i]]).slice([0,46,71,0][group],[46,71,104,104][group])
 document.querySelector('#chart').innerHTML='<p>'+['Read each row aloud. を is written wo and usually sounds like o.','Two small strokes voice a sound. A small circle turns the h row into p.','Small ya, yu and yo combine with the preceding kana into one beat.','Practice one row at a time, then try a mixed drill.'][group]+'</p><div class="grid" style="grid-template-columns:repeat('+(group===2?3:5)+',1fr)">'+pool.map(([c,s])=>'<div lang="ja">'+c+'<em>'+s+'</em></div>').join('')+'</div>'}
 function drill(){start(mix(pool).slice(0,10).map(([c,s])=>[c,[s,...mix(new Set(pool.map(x=>x[1]).filter(x=>x!==s))).slice(0,3)]]),1)}
-window.addEventListener('hashchange',()=>location.hash==='#vocab'?vocab():home())
-location.hash==='#vocab'?vocab():home()
+</script>
+<script src="data.js"></script><script src="guide.js"></script>
+<script>
+function route(){const routes=new Map([['#kana',kana],['#exams',exam],['#vocab',vocab],['#jlpt',guide],['#review',review]]);(routes.get(location.hash)||home)()}
+window.addEventListener('hashchange',route)
+route()
 </script></html>
