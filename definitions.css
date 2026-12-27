@@ -1,0 +1,5 @@
+.lookup{cursor:pointer;text-decoration:underline dotted #84958c 1px;text-underline-offset:.22em;text-decoration-skip-ink:none;border-radius:4px}
+.lookup:focus-visible,.lookup[aria-expanded=true]{outline:2px solid #477866;background:#dbeadf;color:#153d31}
+@media(hover:hover){.lookup:hover{background:#dbeadf;color:#153d31}}
+.definition{position:fixed;z-index:15;max-width:min(290px,calc(100vw - 24px));max-height:36vh;overflow:auto;background:#202927;color:#fffefa;font:16px/1.5 Arial,sans-serif;border-radius:12px;padding:12px 16px;box-shadow:0 5px 22px #12271d26;overflow-wrap:anywhere}
+.lookupHint{margin:16px 0 0;font-size:14px}

@@ -33,6 +33,7 @@ function slide(index){
  ${deck.quiz?credit:''}</section>`,deck.quiz?6:0)
  if(part.check)quickCheck(part)
  if(part.words)wordCard(deck.word)
+ if(!part.words&&!part.check)lessonLinks(part)
  const heading=document.querySelector('.deck h1')
  heading.tabIndex=-1
  heading.focus({preventScroll:true})
@@ -46,6 +47,7 @@ function quickCheck(part){
  ).join('')+'<div role="status" class="why">'+(answered?'<b>'+(part.choice===a?'Correct. ':'Answer · '+a+'<br>')+'</b>'+why:'')+'</div>')
  document.querySelectorAll('.deck .answer').forEach(b=>b.disabled=answered)
  document.querySelector('.controls .primary').disabled=!answered
+ lessonLinks(part)
 }
 function checkChoice(j){
  const part=deck.slides[deck.index]
@@ -54,6 +56,7 @@ function checkChoice(j){
  document.querySelector('.controls .primary').focus()
 }
 function wordCard(n){
+ closeDefinition()
  deck.word=n
  const list=deck.slides[deck.index].words
  const [term,en]=list[n]
@@ -63,6 +66,7 @@ function wordCard(n){
  const [prev,next]=document.querySelectorAll('.wordNav button')
  prev.disabled=n===0;next.disabled=n===list.length-1
  prev.setAttribute('aria-label','Previous word');next.setAttribute('aria-label','Next word')
+ lessonLinks(deck.slides[deck.index])
 }
 function practice(i){
  const {steps,quiz}=course[i]

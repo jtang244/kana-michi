@@ -44,7 +44,7 @@ function daily(n=dailyLevel()){
   {label:'Kanji',html:()=>'<div class="jp" lang="ja">'+k[0]+'</div><p>'+k[1]+'</p><div class="illustration">Readings · '+k[2]+'</div>'+markButton(1,k,'dailyItems[2]')}
  ]
  const quiz='startDaily('+day+','+n+')'
- deck={slides,title:'Daily mini lesson',section:date,select,quiz,
+ deck={day,n,slides,title:'Daily mini lesson',section:date,select,quiz,
   action:draft?'Resume quiz · '+(draft.pos+1)+'/5':best==null?'Take today’s quiz →':'Retake quiz →',
   status:(streak(day)?streak(day)+'-day streak · ':'')+(best==null?'About 5 minutes':'Best today · '+best+'/5'),shortcut:draft||best!=null}
  slide(0)
