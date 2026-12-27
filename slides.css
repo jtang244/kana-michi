@@ -69,3 +69,8 @@
 .sheet .row span:first-child{flex:auto}
 .sheet .row .num:first-child{flex:none}
 .recall summary{font-size:20px}
+.placed{font-weight:600;color:#356546}
+.suggestion{margin:22px 0;padding:16px 20px;background:#edf1e9;border-radius:15px}
+.suggestion small,.suggestion .row{margin:0}
+.suggestion .row{background:transparent;border:0;padding:10px 0}
+.placementOptions .row{padding:20px 8px}

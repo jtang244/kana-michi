@@ -89,17 +89,18 @@ const passages=`
 1|数字[すうじ]は客観的[きゃっかんてき]に見[み]える。とはいえ、何[なに]を測[はか]るかは人[ひと]が選[えら]ぶ。|筆者[ひっしゃ]が示唆[しさ]するのは？|指標[しひょう]に主観[しゅかん]が入[はい]る|測定[そくてい]は不要[ふよう]だ|数字[すうじ]は常[つね]に正確[せいかく]だ|選択[せんたく]は不可能[ふかのう]だ|Choosing what to measure introduces subjectivity.
 `.trim().split('\n').map(s=>s.split('|'))
 function exam(){
- show('<div class="line">'+btn(timed?'Resume timed exam':'Full-length exam',timed?'mockPage()':'mockIntro()','secondary')+btn('Listen & speak','lab()','secondary')+'</div><small>Placement exam</small><h1>Find your starting point</h1><p>60 questions across N5–N1. Each level includes 11 written questions. Five kana questions are scored separately.</p><p>A fresh attempt avoids prompts from the previous placement. Progress saves here after each answer. Aim for 75% per level.</p>'+
- (state.paper?btn('Resume · '+(state.paper.pos+1)+' / 60','resumeTest()')+' ':'')+btn(state.paper?'New attempt':'Begin exam →','newTest(0)',state.paper?'secondary':'primary')+
+ show('<div class="line">'+btn(timed?'Resume timed exam':'Full-length exam',timed?'mockPage()':'mockIntro()','secondary')+btn('Listen & speak','lab()','secondary')+'</div><small>Placement exam</small><h1>Find your starting point</h1>'+placementOptions()+
  (state.draft?'<p>'+btn('Finish previous course exam','placement(true)','secondary')+'</p>':'')+
  (state.last0?'<p>Last placement · '+state.last0+'</p>':'')+'<br><br><h3>Practice by level</h3><p>30 written questions per test</p><div class="tabs">'+levels.map(n=>btn('N'+n,'newTest('+n+')','secondary')).join('')+'</div>',2)
 }
-let testLevel=0
+let testLevel=0,adaptive=false,placementPrior=[]
 function resumeTest(){
  const p=state.paper
- testLevel=0;mode=3;queue=p.queue;pos=p.pos;miss=p.errors.map(i=>queue[i]);ask()
+ adaptive=!!p.extended;placementPrior=p.prior||[];testLevel=0;mode=3;queue=p.queue;pos=p.pos;miss=p.errors.map(i=>queue[i]);ask()
 }
-function newTest(n){
+function newTest(n,extended=false){
+ adaptive=!n&&extended
+ placementPrior=n?[]:state.prev0||[]
  testLevel=n
  const prev=new Set(state['prev'+n]||[]),q=[],seen=new Set()
  if(!n){
@@ -108,7 +109,7 @@ function newTest(n){
  }
  for(const l of n?[n]:levels){
   const batch=[]
-  for(const [t,count] of (n?[10,6,7,5]:[4,2,2,2]).entries()){
+  for(const [t,count] of (n?[10,6,7,5]:[2,2]).entries()){
    const source=library[l][t===3?2:t]
    const bank=mix(source).map(a=>{
     const ex=mix(a[3])[0]
@@ -128,6 +129,7 @@ function newTest(n){
     if(++added===count)break
    }
   }
+  if(!n)batch.push(...samplePairs(l,3,new Set([...prev,...seen])))
   const texts=mix(passages.filter(a=>+a[0]===l)).map(([,text,p,a,b,c,d,note])=>[text+'<br><br>'+p,[a,b,c,d],l,'Reading',note])
   batch.push(...texts.sort((a,b)=>Number(prev.has(a[0]))-Number(prev.has(b[0]))).slice(0,n?2:1))
   q.push(...mix(batch))
@@ -174,10 +176,10 @@ function results(){
   state['last'+testLevel]=score
   if(!testLevel){
    delete state.paper
-   const byLevel=levels.map(n=>queue.filter(x=>x[2]===n))
+   const byLevel=levels.map(n=>queue.slice(0,60).filter(x=>x[2]===n))
    const weak=byLevel.findIndex(a=>a.filter(x=>!miss.includes(x)).length/a.length<.75)
    state.target=levels[weak]||1
-   html+='<p>'+(weak<0?'All five levels cleared the study target. Review N1.':'Recommended starting level · N'+state.target)+'</p>'+btn('Open N'+state.target+' course','pathHome(state.target)')+byLevel.map((a,i)=>stat('N'+levels[i],a)).join('')
+   html+='<p>'+(weak<0?'All five levels cleared the study target. Review N1.':'Recommended starting level · N'+state.target)+'</p>'+placementCredit()+'<h3>Starting level · First 60</h3>'+byLevel.map((a,i)=>stat('N'+levels[i],a)).join('')
   }
   save()
   html+='<br><h3>By skill</h3>'+names.map(name=>{const a=queue.filter(x=>x[3]===name);return a.length?stat(name,a):''}).join('')

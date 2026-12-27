@@ -23,7 +23,7 @@ function n5Home(group=Math.floor(n5Progress.next/6)){
  ${n5Units.map((title,u)=>`<details class="n5unit" name="unit" ${group===u?'open':''}><summary>${pad(u+1)}　${title}<em>${n5Progress.done.filter(j=>Math.floor(j/6)===u).length} / 6 complete</em></summary>
  ${n5Content.slice(u*6,u*6+6).map(([title],j)=>{
  const k=u*6+j
- return btn('<span class="num">'+(n5Done(k)?'✓':pad(k+1))+'</span><span>'+title+'</span><i>→</i>','n5Lesson('+k+')','row')
+ return btn('<span class="num">'+(n5Done(k)?'✓':pad(k+1))+'</span><span>'+title+placementLabel(5,k)+'</span><i>→</i>','n5Lesson('+k+')','row')
  }).join('')}${checkpointButton(5,u)}
  </details>`).join('')}
  <h3>Test your progress</h3><p>Try a randomized 30-question written exam. For official listening samples, select N5 on the <a href="https://www.jlpt.jp/e/samples/sampleindex.html">JLPT samples page</a>.</p>
@@ -71,6 +71,7 @@ function n5Results(){
  if(miss.length){
   show('<small>N5 · Lesson '+pad(i+1)+'</small><h1>'+score+'</h1><p>Retry the questions you missed to complete this lesson.</p>'+btn('Retry missed','start(miss,7)')+' '+btn('Read again','n5Lesson('+i+')','secondary'),0)
  }else{
+  studied(5,i)
   if(!n5Done(i))n5Progress.done.push(i)
   schedulePattern(5,i)
   let next=n5Content.findIndex((_,j)=>j>i&&!n5Done(j))

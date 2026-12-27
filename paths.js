@@ -36,7 +36,7 @@ function pathHome(n,u=pathUnit(n,progress(n).next)){
  ${chapters[n].map(([start,title],j)=>{
   const end=pathEnd(n,j)
   return `<details class="n5unit" name="unit" ${u===j?'open':''}><summary>${pad(j+1)}　${title}<em>${done.filter(i=>i>=start&&i<end).length} / ${end-start} complete</em></summary>
-  ${bank.slice(start,end).map(([jp,en],k)=>btn('<span class="num">'+(done.includes(start+k)?'✓':pad(start+k+1))+'</span><span class="pattern">'+jp+'<em>'+en+'</em></span><i>→</i>',pathAction(n,start+k),'row')).join('')}
+  ${bank.slice(start,end).map(([jp,en],k)=>btn('<span class="num">'+(done.includes(start+k)?'✓':pad(start+k+1))+'</span><span class="pattern">'+jp+'<em>'+en+'</em>'+placementLabel(n,start+k)+'</span><i>→</i>',pathAction(n,start+k),'row')).join('')}
   ${checkpointButton(n,j)}</details>`
  }).join('')}
  <p>Each lesson introduces one grammar pattern. Learn the first three words and the first kanji for the quiz. The remaining cards are extra practice.</p>
@@ -144,6 +144,7 @@ function pathResults(){
   return
  }
  if(miss.length)return show('<small>Lesson review</small><h1>'+score+'</h1><p>Clear the missed items to complete this lesson.</p>'+btn('Retry missed','start(miss,8)')+' '+btn('Read again',pathAction(n,i),'secondary'))
+ studied(n,i)
  if(!p.done.includes(i))p.done.push(i)
  const next=library[n][2].findIndex((_,j)=>j>i&&!p.done.includes(j))
  p.next=next<0?Math.max(0,library[n][2].findIndex((_,j)=>!p.done.includes(j))):next
