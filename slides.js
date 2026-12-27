@@ -26,7 +26,7 @@ function slide(index){
  <div class="segments">${dots}</div>
  <h1>${title}</h1>
  ${deck.status?'<em>'+deck.status+'</em>':''}
- <article><small>${part.label}</small><div id="slideBody">${part.html||''}</div></article>
+ <article><small>${part.label}</small><div id="slideBody">${typeof part.html==='function'?part.html():part.html||''}</div></article>
  <div class="controls">${index?btn('← Back','slide('+(index-1)+')','secondary'):'<span></span>'}
  ${btn(atEnd?(deck.action||'3-question quiz →'):'Next →',atEnd&&deck.quiz?deck.quiz:'slide('+(index+1)+')')}</div>
  ${deck.shortcut&&!index?btn(deck.action,deck.quiz,'secondary'):''}
@@ -58,7 +58,7 @@ function wordCard(n){
  const list=deck.slides[deck.index].words
  const [term,en]=list[n]
  document.querySelector('#slideBody').innerHTML=ruby(`
- <div class="wordFlip"><div lang="ja" class="jp">${term}</div><details><summary>Reveal meaning</summary>${en}</details></div>
+ <div class="wordFlip"><div lang="ja" class="jp">${term}</div><details><summary>Reveal meaning</summary>${en}</details>${markButton(0,courseItems[deck.i*5+n],'courseItems['+(deck.i*5+n)+']')}</div>
  <div class="wordNav">${btn('‹','wordCard('+(n-1)+')','secondary')} Word ${n+1} of ${list.length} ${btn('›','wordCard('+(n+1)+')','secondary')}</div>`)
  const [prev,next]=document.querySelectorAll('.wordNav button')
  prev.disabled=n===0;next.disabled=n===list.length-1
@@ -68,10 +68,10 @@ function practice(i){
  const {steps,quiz}=course[i]
  const [prompt,correct,b,c,why]=quiz
  const [,jp,en]=steps.at(-1)
- const alternatives=[steps[0][2],...mix(course.filter((_,j)=>i!==j).map(x=>x.steps[0][2]))]
+ const alternatives=[steps[0][2],...mix(course.filter((_,j)=>i!==j&&state.done.includes(j)).map(x=>x.steps[0][2]))]
  const choices=[...new Set([en,...alternatives])].slice(0,3)
- const [word,meaning,...others]=words[i]
- start([[word,[meaning,...others],i,'Vocabulary',word+' · '+meaning],
+ const [word,meaning]=words[i]
+ start([[word,wordCheck(i,0)[1].slice(0,3),i,'Vocabulary',word+' · '+meaning],
  [prompt,[correct,b,c],i,'Grammar',why],
  [jp,choices,i,'Sentence meaning',steps.at(-1)[0]]],0)
 }

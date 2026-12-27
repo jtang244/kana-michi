@@ -31,6 +31,7 @@ function browse(t,n){
  <select id="band" aria-label="Level or lesson" onchange="searchLibrary()"><option value="0">All levels</option>${levels.map(l=>'<option value="'+l+'" '+(n===l?'selected':'')+'>N'+l+'</option>').join('')}
  ${t?'':'<option value="course">Course vocabulary</option>'+lessons.map(([name],i)=>'<option value="L'+i+'">'+pad(i+1)+' · '+name+'</option>').join('')}</select>
  <select id="order" aria-label="Order" onchange="searchLibrary()"><option value="">Study order</option>${t===2?'':'<option value="kana">あ → ん</option>'}<option value="en">English A–Z</option></select></div>
+ ${t===2?'':`<div class="line"><label class="learnFilter"><input id="onlyLearned" type="checkbox" onchange="searchLibrary()"> Learned items only</label>${btn('Quiz learned items','learnedPractice()','secondary')}</div>`}
  <div class="line"><em id="total" role="status"></em>${btn('Clear filters','browse('+t+',0)','')}</div>
  <div id="items"></div><div id="paging" class="line"></div>${credit}</section>`,t?4:3,true)
  searchLibrary()
@@ -48,16 +49,18 @@ function searchLibrary(){
    else catalog.push([0,[ruby(e.term),e.meaning,e.reading,[],w],e.i])
   }
  }
+ if(document.querySelector('#onlyLearned')?.checked)catalog=catalog.filter(([,a])=>isLearned(kind,a))
  if(order)catalog.sort(([,a],[,b])=>order==='kana'?a[2].localeCompare(b[2],'ja'):a[1].localeCompare(b[1],'en'))
  pageWords(0)
 }
 function pageWords(p){
  const offset=p*40
  document.querySelector('#total').textContent=catalog.length?(offset+1)+'–'+Math.min(offset+40,catalog.length)+' of '+catalog.length.toLocaleString():'No matches'
- document.querySelector('#items').innerHTML=catalog.slice(offset,offset+40).map(([n,[term,m,r,examples,w,extra],i])=>{
+ document.querySelector('#items').innerHTML=catalog.slice(offset,offset+40).map(([n,[term,m,r,examples,w,extra],i],j)=>{
   const more=kind===1?'On · '+(r.split(' ')[0]||'—')+'<br>Kun · '+(r.split(' ')[1]||'—')+'<br>'+extra+' strokes':(extra||'')+examples.map(example).join('')
-  const row='<span class="entry"><span class="jp" lang="ja">'+term+'</span><span>'+m+'</span><b>'+(n?'N'+n:'Course')+(more||i!=null?' ＋':'')+'</b></span>'
-  return !more&&i==null?row:'<details><summary>'+row+'</summary><div class="extra">'+more+(i!=null?btn('Lesson '+pad(i+1)+' →','lesson('+i+')','secondary'):'')+'</div></details>'
+  const mark=kind===2?'':markButton(kind,catalog[offset+j][1],'catalog['+(offset+j)+'][1]')
+  const row='<span class="entry"><span class="jp" lang="ja">'+term+'</span><span>'+m+'</span><b>'+(n?'N'+n:'Course')+(mark||more||i!=null?' ＋':'')+'</b></span>'
+  return !mark&&!more&&i==null?row:'<details><summary>'+row+'</summary><div class="extra">'+mark+more+(i!=null?btn('Lesson '+pad(i+1)+' →','lesson('+i+')','secondary'):'')+'</div></details>'
  }).join('')
  document.querySelector('#paging').innerHTML=(p?btn('← Previous','pageWords('+(p-1)+')','secondary'):'')+(offset+40<catalog.length?btn('Next →','pageWords('+(p+1)+')','secondary'):'')
  scrollTo(0,0)
@@ -152,7 +155,7 @@ function record(item,ok){
 function review(){
  const counts=Object.entries(state.kanaCounts||{}).filter(([,v])=>v[1]).sort((a,b)=>b[1][1]-a[1][1])
  const stats=Object.entries(state.stats||{}).sort((a,b)=>b[1].wrong-a[1].wrong)
- show('<small>On this device</small><h1>Review</h1><p>Misses include “Unsure”. Practice your most frequent mistakes first. Correct retries lower their priority.</p><h3>Most missed kana</h3>'+
+ show('<small>On this device</small><h1>Review</h1><br>'+btn('Learned items only →','learnedPractice()')+'<p>Misses include “Unsure”. Practice your most frequent mistakes first. Correct retries lower their priority.</p><h3>Most missed kana</h3>'+
  (counts.length?'<div class="grid">'+counts.slice(0,10).map(([c,[total,errors]])=>'<div>'+c+'<em>'+errors+' / '+total+' missed</em></div>').join('')+'</div><p>'+btn('Practice missed kana','retry(5)')+'</p>':'<p>No missed kana yet. '+btn('Open drills →','kana()','secondary')+'</p>')+
  '<br><h3>Question types</h3>'+(stats.length?stats.map(([name,x])=>'<div class="row"><span>'+name+'<em>'+x.wrong+' missed in '+x.total+' attempts · '+Math.round((1-x.wrong/x.total)*100)+'% correct</em></span>'+(x.items.length?btn('Retry →','retry('+names.indexOf(name)+')','secondary'):'')+'</div>').join(''):'<p>Complete lesson checks or practice tests to see your results here.</p>')+'<br>'+btn('Practice exams →','guide()','secondary'),5)
 }
@@ -164,6 +167,7 @@ function retry(t){
 function results(){
  const score=queue.length-miss.length+' / '+queue.length
  const stat=(label,a)=>'<div class="row"><span>'+label+'</span><span>'+(a.length-a.filter(x=>miss.includes(x)).length)+' / '+a.length+'</span></div>'
+ if(mode===6)return show('<small>Learned items only</small><h1>'+score+'</h1><p>'+btn('New quiz','startLearned()')+' '+btn('Review settings','learnedPractice()','secondary')+'</p>'+(miss.length?btn('Retry missed','start(miss,6)','secondary'):'')+miss.map(([q,a,,,info])=>'<div class="box">'+q+'<p>'+a[0]+'</p>'+info+'</div>').join(''),5)
  let html='<small>'+(mode===4?'Review':testLevel?'N'+testLevel+' practice':'Placement')+'</small><h1>'+score+'</h1>'
  if(mode===3){
   state['last'+testLevel]=score

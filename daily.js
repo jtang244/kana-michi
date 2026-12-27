@@ -19,36 +19,29 @@ function dailySet(day,n){
  const g=grammar[day%grammar.length],k=kanji[day%kanji.length]
  const v=[words[day*2%words.length],words[(day*2+1)%words.length]]
  const ex=g[3][Math.floor(day/grammar.length)%g[3].length]
- let seed=day*97+n
- function draw(bank,term,answer,type,detail){
-  const choices=[answer]
-  const startIndex=(seed++*197)%bank.length
-  for(let i=0;i<bank.length&&choices.length<4;i++){
-   const other=bank[(startIndex+i)%bank.length]
-   const alt=type===3?other[3][0][1]:other[1]
-   if(other[0]===term||!alt||choices.some(a=>a.toLowerCase().split(/[,;] */).some(x=>alt.toLowerCase().split(/[,;] */).includes(x))))continue
-   choices.push(alt)
-  }
-  return [term,choices,n,names[type],detail]
- }
- const questions=[...v.map(w=>draw(words,w[0],w[1],0,w[3].length?example(w[3][0]):'')),
- draw(kanji,k[0],k[1],1,'Readings · '+k[2]),draw(grammar,g[0],g[1],2,g[5]),
- draw(grammar,ex[0],ex[1],3,g[0]+' · '+g[1])]
+ // Keep the five prompts stable for existing drafts. Only draw alternatives
+ // from the mini lesson and material the learner has marked as learned.
+ const knownWords=learnedBank(0)
+ const questions=[...v.map(w=>[w[0],meaningChoices(w,[...v,...knownWords]),n,names[0],w[3].length?example(w[3][0]):'']),
+  [k[0],meaningChoices(k,learnedBank(1)),n,names[1],'Readings · '+k[2]],
+  [g[0],[g[1]],n,names[2],g[5]],
+  [ex[0],[ex[1]],n,names[3],g[0]+' · '+g[1]]]
  return {g,k,v,ex,questions}
 }
-let activeDay
+let activeDay,dailyItems
 function daily(n=dailyLevel()){
  const now=new Date(),day=dayNumber(now),key=dailyKey(day,n)
- const {g,k,v,ex,questions}=dailySet(day,n)
+ const {g,k,v,ex}=dailySet(day,n)
+ dailyItems=[...v,k]
  const best=state.best?.[key],draft=state.dailyDraft?.[key]
  const date=now.toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric'})
  const select=`<select aria-label="Daily level" onchange="state.dailyLevel=+this.value;save();daily()">${levels.map(l=>'<option value="'+l+'" '+(n===l?'selected':'')+'>N'+l+'</option>').join('')}</select>`
  const slides=[
   {label:'Grammar',html:`<div class="jp" lang="ja">${g[0]}</div><p>${g[1]}</p><div class="illustration">${g[5]}</div>`},
   {label:'In context',html:`<p class="rule">Read aloud. What does this sentence mean?</p><div class="illustration"><div lang="ja" class="jp">${ex[0]}</div><details><summary>Check translation</summary>${ex[1]}</details></div>`},
-  {label:'Quick check',check:[g[0]+'<br>Which meaning fits?',g[1],questions[3][1][1],ex[0]]},
-  ...v.map((w,i)=>({label:'Word '+(i+1)+' of 2',html:'<div class="jp" lang="ja">'+w[0]+'</div><p>'+w[1]+'</p>'+(w[3].length?'<details><summary>Example</summary>'+example(w[3][0])+'</details>':'')})),
-  {label:'Kanji',html:'<div class="jp" lang="ja">'+k[0]+'</div><p>'+k[1]+'</p><div class="illustration">Readings · '+k[2]+'</div>'}
+  {label:'Quick check',html:'<p>What does this pattern mean?</p><div class="illustration"><div class="jp" lang="ja">'+g[0]+'</div><details><summary>Check your answer</summary>'+g[1]+'</details></div>'},
+  ...v.map((w,i)=>({label:'Word '+(i+1)+' of 2',html:()=>'<div class="jp" lang="ja">'+w[0]+'</div><p>'+w[1]+'</p>'+(w[3].length?'<details><summary>Example</summary>'+example(w[3][0])+'</details>':'')+markButton(0,w,'dailyItems['+i+']')})),
+  {label:'Kanji',html:()=>'<div class="jp" lang="ja">'+k[0]+'</div><p>'+k[1]+'</p><div class="illustration">Readings · '+k[2]+'</div>'+markButton(1,k,'dailyItems[2]')}
  ]
  const quiz='startDaily('+day+','+n+')'
  deck={slides,title:'Daily mini lesson',section:date,select,quiz,
