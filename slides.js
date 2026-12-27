@@ -17,7 +17,7 @@ function lesson(i){
 function slide(index){
  const {slides,title,section,i}=deck
  if(index<0)return home()
- if(index===slides.length)return practice(i)
+ if(index===slides.length)return deck.n5?n5Practice(i):practice(i)
  deck.index=index
  const part=slides[index],atEnd=index===slides.length-1
  const dots=slides.map((s,k)=>'<span class="'+(k<=index?'filled':'')+'"></span>').join('')
@@ -34,6 +34,8 @@ function slide(index){
  if(part.check)quickCheck(part)
  if(part.words)wordCard(deck.word)
  if(!part.words&&!part.check)lessonLinks(part)
+ if(part.rows)n5Sounds(0)
+ if(deck.n5){n5Route('n5-'+(i+1));n5Listen()}
  const heading=document.querySelector('.deck h1')
  heading.tabIndex=-1
  heading.focus({preventScroll:true})
@@ -60,8 +62,9 @@ function wordCard(n){
  deck.word=n
  const list=deck.slides[deck.index].words
  const [term,en]=list[n]
+ const ref=deck.n5?'n5Words['+deck.i+']['+n+']':'courseItems['+(deck.i*5+n)+']'
  document.querySelector('#slideBody').innerHTML=ruby(`
- <div class="wordFlip"><div lang="ja" class="jp">${term}</div><details><summary>Reveal meaning</summary>${en}</details>${markButton(0,courseItems[deck.i*5+n],'courseItems['+(deck.i*5+n)+']')}</div>
+ <div class="wordFlip"><div lang="ja" class="jp">${term}</div><details><summary>Reveal meaning</summary>${en}</details>${markButton(0,deck.n5?list[n]:courseItems[deck.i*5+n],ref)}</div>
  <div class="wordNav">${btn('‹','wordCard('+(n-1)+')','secondary')} Word ${n+1} of ${list.length} ${btn('›','wordCard('+(n+1)+')','secondary')}</div>`)
  const [prev,next]=document.querySelectorAll('.wordNav button')
  prev.disabled=n===0;next.disabled=n===list.length-1

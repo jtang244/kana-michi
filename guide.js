@@ -11,6 +11,7 @@ function guide(n=state.target||5){
  show(`<small>Japanese Language Proficiency Test</small><h1>JLPT study guide</h1>
  <div class="tabs">${levels.map(l=>btn('N'+l,'guide('+l+')',l===n?'primary':'secondary')).join('')}</div>
  <h2>N${n} · ${['','Advanced','Upper intermediate','Intermediate','Elementary','Foundations'][n]}</h2><p>${focus[n]}</p>
+ ${n===5?n5Banner():''}
  ${data.map((items,t)=>btn('<span>'+names[t]+'<em>'+items.length.toLocaleString()+' entries</em></span><i>→</i>','browse('+t+','+n+')','row')).join('')}
  <div class="box"><h3>N${n} practice exam</h3><p>30 questions · Vocabulary, kanji, grammar and reading. Review missed items after submitting.</p>
  ${btn('Start N'+n+' exam →','newTest('+n+')')}
@@ -146,7 +147,7 @@ function record(item,ok){
  let old=log.items.find(a=>a[0]===item[0]&&a[1][0]===item[1][0])
  if(!ok){
   log.wrong++
-  if(!old){old=[item[0],item[1],null,type,(mode===0||mode===3||mode===5)?item[4]||'':'',0];log.items.push(old)}
+  if(!old){old=[item[0],item[1],null,type,(mode===7||mode===0||mode===3||mode===5)?item[4]||'':'',0];log.items.push(old)}
   old[5]++
  }else if(old)old[5]=Math.max(0,old[5]-1)
  log.items.sort((a,b)=>b[5]-a[5]);log.items=log.items.slice(0,type==='Kana'?208:80)

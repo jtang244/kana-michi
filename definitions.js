@@ -224,6 +224,7 @@ function linkTerm(el,meaning){
 }
 function lessonLinks(part){
  const body=document.querySelector('#slideBody')
+ if(part.kanji)linkTerm(body.querySelector('.jp'),part.kanji[1])
  if(part.words)return linkTerm(body.querySelector('.jp'),part.words[deck.word][1])
  if(deck.quiz&&deck.index===0)linkTerm(body.querySelector('.jp'),library[deck.n][2][deck.day%library[deck.n][2].length][1])
  if(deck.quiz&&deck.index>=3)linkTerm(body.querySelector('.jp'),dailyItems[deck.index-3][1])

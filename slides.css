@@ -47,3 +47,13 @@
 .wordFlip .mark,.wordFlip input{margin-inline:auto}
 .sheet .deck .wordFlip .mark{margin:12px auto 0}
 @media(max-width:480px){.deck .wordFlip{padding:14px}.sheet .deck article p,.deck .answer{font-size:18px}}
+.n5unit{border-top:1px solid #d6d7d1;padding:20px 0}
+.n5unit summary{font-weight:bold;font-size:18px;line-height:1.6}
+.n5unit summary em{margin:4px 0 0 24px}
+.n5unit .row{font-weight:400;padding:16px 6px}
+.n5unit .row:last-child{border:0}
+.n5unit:last-of-type{margin-bottom:28px;border-bottom:1px solid #d6d7d1}
+.soundGrid{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.soundGrid button.secondary{min-width:44px;flex:1;padding:10px 5px;font-size:18px}
+.soundGrid em[hidden]{display:none}
+.deck select[aria-label="Sound group"]{max-width:100%}
