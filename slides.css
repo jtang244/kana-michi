@@ -30,3 +30,20 @@
  .sheet .deck .controls button{width:auto}
  .deckTop{font-size:13px}
 }
+
+/* Give kana and their readings room on smaller displays. */
+.sheet .deck article,.sheet .deck article p,.deck .answer{font-size:19px;line-height:1.8}
+.sheet .deck .jp{font-size:clamp(25px,4vw,29px)}
+.sheet .deck .wordFlip .jp{font-size:clamp(32px,5vw,36px)}
+.deck summary{font-size:16px}
+.deck .sample div{font-size:22px;line-height:2}
+.deck article rt{font-size:.54em}
+.writing{margin-top:16px;font-size:16px;line-height:1.5}
+.writing label{display:block;font-weight:600}
+.writing input{display:block;width:100%;max-width:360px;border:1px solid #aaa99f;border-radius:12px;padding:10px 12px;margin:10px 0 6px;font-size:22px;line-height:1.5;color:inherit;background:#fff}
+.writing input:focus{outline:2px solid #48735a;outline-offset:2px}
+.writingHint{font-size:15px;color:#645746}
+.writing .mark:disabled{opacity:.5;cursor:default}
+.wordFlip .mark,.wordFlip input{margin-inline:auto}
+.sheet .deck .wordFlip .mark{margin:12px auto 0}
+@media(max-width:480px){.deck .wordFlip{padding:14px}.sheet .deck article p,.deck .answer{font-size:18px}}

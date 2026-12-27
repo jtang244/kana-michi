@@ -8,10 +8,10 @@ function courseItem(e){
 const courseItems=entries.map(courseItem)
 if(!state.learned){
  state.learned={}
- for(const i of state.done)learnLesson(i)
+ for(const i of state.done)importLegacyLesson(i)
  save()
 }
-function learnLesson(i){
+function importLegacyLesson(i){
  for(const [j,e] of entries.entries())if(e.i===i)state.learned[itemKey(0,courseItems[j])]=true
 }
 function isLearned(t,a){return !!state.learned[itemKey(t,a)]}
@@ -25,15 +25,35 @@ function learnedBank(t){
 }
 function markButton(t,a,ref){
  const on=isLearned(t,a)
- return `<button class="secondary mark" aria-pressed="${on}" onclick="toggleLearned(this,${t},${ref})">${on?'✓ Learned':'Mark learned'}</button>`
+ if(t===0&&!on)return `<form class="writing" onsubmit="submitWord(event,${ref},'${ref}')">
+ <label>Write the word or its kana reading
+ <input name="word" lang="ja" autocomplete="off" autocapitalize="none" spellcheck="false" required
+ oninput="checkWriting(this.form,${ref})" oncompositionend="checkWriting(this.form,${ref})"></label>
+ <div role="status" class="writingHint">Use Japanese input.</div>
+ <button class="primary mark" type="submit" disabled>Mark learned</button></form>`
+ return `<button class="secondary mark" aria-pressed="${on}" onclick="toggleLearned(this,${t},${ref},'${ref}')">${on?'✓ Learned':'Mark learned'}</button>`
 }
-function toggleLearned(button,t,a){
+function checkWriting(form,item){
+ const input=normalizeTerm(form.elements.word.value.trim())
+ const correct=!!input && [item[4],item[2]].some(s=>normalizeTerm(s.trim())===input)
+ form.querySelector('button').disabled=!correct
+ form.querySelector('.writingHint').textContent=correct?'Correct! Ready to mark learned.':input?'Check the spelling and try again.':'Use Japanese input.'
+ return correct
+}
+function submitWord(event,item,ref){
+ event.preventDefault()
+ const form=event.currentTarget
+ if(!checkWriting(form,item))return
+ state.learned[itemKey(0,item)]=true
+ save()
+ form.outerHTML=markButton(0,item,ref)
+}
+function toggleLearned(button,t,a,ref){
  const key=itemKey(t,a)
  if(state.learned[key])delete state.learned[key]
- else state.learned[key]=true
+ else if(t===1)state.learned[key]=true
  save()
- button.setAttribute('aria-pressed',!!state.learned[key])
- button.textContent=state.learned[key]?'✓ Learned':'Mark learned'
+ button.outerHTML=markButton(t,a,ref)
  if(document.querySelector('#onlyLearned')?.checked)searchLibrary()
 }
 function learnedPractice(){
@@ -45,7 +65,7 @@ function learnedPractice(){
  ${[['both','Words & kanji'],['words','Vocabulary'],['kanji','Kanji']].map(([v,label])=>`<option value="${v}" ${type===v?'selected':''}>${label}</option>`).join('')}</select></label>
  <p>Both questions and choices come from your learned items. If there’s only one possible answer, reveal it and check your recall.</p>
  ${(type!=='kanji'&&words.length)||(type!=='words'&&kanji.length)?btn('Start quiz →','startLearned()'):'Mark an item learned to begin.'}</div>
- <p>Open a word or kanji to mark it learned. Completing a course lesson adds its vocabulary automatically.</p>
+ <p>Open a word or kanji to mark it learned. Write each word or its kana reading before marking it learned.</p>
  <div class="tabs">${btn('Vocabulary','vocab()','secondary')}${btn('Kanji','browse(1,0)','secondary')}</div>
  ${btn('← Review','review()','secondary')}`,5)
 }
