@@ -1,0 +1,32 @@
+.deck{max-width:640px;margin:auto}
+.deckTop,.controls,.wordNav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.deckTop,.wordNav{font:14px Arial;color:#555e57}
+.deckTop button{min-height:44px}
+.segments{display:flex;gap:6px;margin:10px 0 28px}
+.segments span{height:4px;flex:1;border-radius:6px;background:#e2e3dc}
+.segments .filled{background:#c3462d}
+.deck h1{outline:none}
+.deck article{margin:24px 0;padding:26px;background:#fffefa;border:1px solid #e4e2d9;border-radius:18px}
+.deck article small{margin:0 0 16px}
+.deck .rule{margin:0 0 18px;line-height:1.75}
+.illustration,.wordFlip{background:#edf1e9;padding:20px;border-radius:12px;line-height:1.65}
+.deck .jp{font-size:25px;line-height:2.15}
+.deck summary{font:bold 14px/46px Arial;color:#963422}
+.deck .wordFlip{text-align:center;background:#f8ecdb}
+.wordFlip .jp{font-size:32px}
+.wordNav{margin-top:14px}
+.wordNav button{min-width:46px;font-size:21px;padding:0;height:46px}
+.controls button:disabled,.wordNav button:disabled{opacity:.4;cursor:default}
+.why{line-height:1.8}
+.why:not(:empty){margin-top:18px}
+.deck .answer{line-height:1.9}
+@media(max-width:600px){
+ .deck article{padding:18px;margin:18px 0}
+ .deck .jp{font-size:22px}
+ .deck .wordFlip .jp{font-size:28px}
+ .deck h1{font-size:31px}
+ .segments{margin:6px 0 22px}
+ .deck .illustration{padding:14px}
+ .sheet .deck .controls button{width:auto}
+ .deckTop{font-size:13px}
+}

@@ -39,18 +39,22 @@ function dailySet(day,n){
 let activeDay
 function daily(n=dailyLevel()){
  const now=new Date(),day=dayNumber(now),key=dailyKey(day,n)
- const {g,k,v,ex}=dailySet(day,n)
+ const {g,k,v,ex,questions}=dailySet(day,n)
  const best=state.best?.[key],draft=state.dailyDraft?.[key]
- const date=now.toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'})
- show(`<div class="line daytop"><span>${date}</span><select aria-label="Daily level" onchange="state.dailyLevel=+this.value;save();daily()">${levels.map(l=>'<option value="'+l+'" '+(n===l?'selected':'')+'>N'+l+'</option>').join('')}</select></div>
- <h1>Daily mini lesson</h1><p class="sub">${streak(day)?streak(day)+"-day streak · ":""}${best==null?'About 5 minutes':'Best today · '+best+'/5'}</p>
- <div class="box lessonFocus"><small>Grammar · N${n}</small><h2 lang="ja">${g[0]}</h2><p>${g[1]}</p><div>${g[5]}</div>
- <div class="sample"><div lang="ja">${ex[0]}</div><details><summary>Check translation</summary>${ex[1]}</details></div></div>
- <h3>Two words & a kanji</h3>
- ${[...v,k].map(a=>'<div class="dayWord"><div class="jp" lang="ja">'+a[0]+'</div><div>'+a[1]+'</div>'+(a===k?'<em>Readings · '+a[2]+'</em>':a[3].length?'<details><summary>Example</summary>'+example(a[3][0])+'</details>':'')+'</div>').join('')}
- <p>Read the sentence aloud, then look away and recall the two words and the kanji.</p>
- ${btn(draft?'Resume quiz · '+(draft.pos+1)+'/5':best==null?'Take today’s quiz →':'Retake quiz →','startDaily('+day+','+n+')')}
- <em>New lesson at local midnight. Progress stays on this device.</em>${credit}`,6)
+ const date=now.toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric'})
+ const select=`<select aria-label="Daily level" onchange="state.dailyLevel=+this.value;save();daily()">${levels.map(l=>'<option value="'+l+'" '+(n===l?'selected':'')+'>N'+l+'</option>').join('')}</select>`
+ const slides=[
+  {label:'Grammar',html:`<div class="jp" lang="ja">${g[0]}</div><p>${g[1]}</p><div class="illustration">${g[5]}</div>`},
+  {label:'In context',html:`<p class="rule">Read aloud. What does this sentence mean?</p><div class="illustration"><div lang="ja" class="jp">${ex[0]}</div><details><summary>Check translation</summary>${ex[1]}</details></div>`},
+  {label:'Quick check',check:[g[0]+'<br>Which meaning fits?',g[1],questions[3][1][1],ex[0]]},
+  ...v.map((w,i)=>({label:'Word '+(i+1)+' of 2',html:'<div class="jp" lang="ja">'+w[0]+'</div><p>'+w[1]+'</p>'+(w[3].length?'<details><summary>Example</summary>'+example(w[3][0])+'</details>':'')})),
+  {label:'Kanji',html:'<div class="jp" lang="ja">'+k[0]+'</div><p>'+k[1]+'</p><div class="illustration">Readings · '+k[2]+'</div>'}
+ ]
+ const quiz='startDaily('+day+','+n+')'
+ deck={slides,title:'Daily mini lesson',section:date,select,quiz,
+  action:draft?'Resume quiz · '+(draft.pos+1)+'/5':best==null?'Take today’s quiz →':'Retake quiz →',
+  status:(streak(day)?streak(day)+'-day streak · ':'')+(best==null?'About 5 minutes':'Best today · '+best+'/5'),shortcut:draft||best!=null}
+ slide(0)
 }
 function startDaily(day,n){
  if(day!==dayNumber())return daily()

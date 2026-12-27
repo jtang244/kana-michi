@@ -1,0 +1,77 @@
+let deck
+function exampleSlide([rule,jp,en],i){
+ return {label:i?'In context':'The pattern',html:`
+ <p class="rule">${rule}</p>
+ <div class="illustration"><div class="jp" lang="ja">${jp}</div>
+ <details><summary>Check translation</summary>${en}</details></div>`}
+}
+function lesson(i){
+ unit=level(i)
+ const {steps,check}=course[i]
+ const slides=steps.map(exampleSlide)
+ slides.splice(1,0,{label:'Quick check',check})
+ slides.push({label:'Word practice',words:vocabulary[i]})
+ deck={i,slides,title:lessons[i][0],section:'Lesson '+pad(i+1),index:0,word:0}
+ slide(0)
+}
+function slide(index){
+ const {slides,title,section,i}=deck
+ if(index<0)return home()
+ if(index===slides.length)return practice(i)
+ deck.index=index
+ const part=slides[index],atEnd=index===slides.length-1
+ const dots=slides.map((s,k)=>'<span class="'+(k<=index?'filled':'')+'"></span>').join('')
+ show(`<section class="deck">
+ <div class="deckTop">${deck.select||btn('← Lessons','home()','')}<span>${section} · ${index+1} of ${slides.length}</span></div>
+ <div class="segments">${dots}</div>
+ <h1>${title}</h1>
+ ${deck.status?'<em>'+deck.status+'</em>':''}
+ <article><small>${part.label}</small><div id="slideBody">${part.html||''}</div></article>
+ <div class="controls">${index?btn('← Back','slide('+(index-1)+')','secondary'):'<span></span>'}
+ ${btn(atEnd?(deck.action||'3-question quiz →'):'Next →',atEnd&&deck.quiz?deck.quiz:'slide('+(index+1)+')')}</div>
+ ${deck.shortcut&&!index?btn(deck.action,deck.quiz,'secondary'):''}
+ ${deck.quiz?credit:''}</section>`,deck.quiz?6:0)
+ if(part.check)quickCheck(part)
+ if(part.words)wordCard(deck.word)
+ const heading=document.querySelector('.deck h1')
+ heading.tabIndex=-1
+ heading.focus({preventScroll:true})
+}
+function quickCheck(part){
+ const [prompt,a,b,why]=part.check
+ part.order??=mix([a,b])
+ const answered=part.choice!=null
+ document.querySelector('#slideBody').innerHTML=ruby('<p class="rule">'+prompt+'</p>'+part.order.map((x,j)=>
+ btn(x,'checkChoice('+j+')','answer'+(answered?(x===a?' good':x===part.choice?' bad':''):''))
+ ).join('')+'<div role="status" class="why">'+(answered?'<b>'+(part.choice===a?'Correct. ':'Answer · '+a+'<br>')+'</b>'+why:'')+'</div>')
+ document.querySelectorAll('.deck .answer').forEach(b=>b.disabled=answered)
+ document.querySelector('.controls .primary').disabled=!answered
+}
+function checkChoice(j){
+ const part=deck.slides[deck.index]
+ part.choice=part.order[j]
+ quickCheck(part)
+ document.querySelector('.controls .primary').focus()
+}
+function wordCard(n){
+ deck.word=n
+ const list=deck.slides[deck.index].words
+ const [term,en]=list[n]
+ document.querySelector('#slideBody').innerHTML=ruby(`
+ <div class="wordFlip"><div lang="ja" class="jp">${term}</div><details><summary>Reveal meaning</summary>${en}</details></div>
+ <div class="wordNav">${btn('‹','wordCard('+(n-1)+')','secondary')} Word ${n+1} of ${list.length} ${btn('›','wordCard('+(n+1)+')','secondary')}</div>`)
+ const [prev,next]=document.querySelectorAll('.wordNav button')
+ prev.disabled=n===0;next.disabled=n===list.length-1
+ prev.setAttribute('aria-label','Previous word');next.setAttribute('aria-label','Next word')
+}
+function practice(i){
+ const {steps,quiz}=course[i]
+ const [prompt,correct,b,c,why]=quiz
+ const [,jp,en]=steps.at(-1)
+ const alternatives=[steps[0][2],...mix(course.filter((_,j)=>i!==j).map(x=>x.steps[0][2]))]
+ const choices=[...new Set([en,...alternatives])].slice(0,3)
+ const [word,meaning,...others]=words[i]
+ start([[word,[meaning,...others],i,'Vocabulary',word+' · '+meaning],
+ [prompt,[correct,b,c],i,'Grammar',why],
+ [jp,choices,i,'Sentence meaning',steps.at(-1)[0]]],0)
+}
