@@ -55,3 +55,8 @@ nav{gap:clamp(14px,2.4vw,32px)}
  .tools select{font-size:15px}
  .sheet .box{padding:18px}
 }
+.learnFilter{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+.learnFilter input{width:19px;height:19px;accent-color:#a33726}
+.mark{display:block;margin:10px 0;min-height:44px}
+.mark[aria-pressed=true]{background:#e1ebe2;color:#254f34;border-color:#9cb7a2}
+#recall .box{font-size:20px;overflow-wrap:anywhere}

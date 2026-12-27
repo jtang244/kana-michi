@@ -19,27 +19,20 @@ function dailySet(day,n){
  const g=grammar[day%grammar.length],k=kanji[day%kanji.length]
  const v=[words[day*2%words.length],words[(day*2+1)%words.length]]
  const ex=g[3][Math.floor(day/grammar.length)%g[3].length]
- let seed=day*97+n
- function draw(bank,term,answer,type,detail){
-  const choices=[answer]
-  const startIndex=(seed++*197)%bank.length
-  for(let i=0;i<bank.length&&choices.length<4;i++){
-   const other=bank[(startIndex+i)%bank.length]
-   const alt=type===3?other[3][0][1]:other[1]
-   if(other[0]===term||!alt||choices.some(a=>a.toLowerCase().split(/[,;] */).some(x=>alt.toLowerCase().split(/[,;] */).includes(x))))continue
-   choices.push(alt)
-  }
-  return [term,choices,n,names[type],detail]
- }
- const questions=[...v.map(w=>draw(words,w[0],w[1],0,w[3].length?example(w[3][0]):'')),
- draw(kanji,k[0],k[1],1,'Readings · '+k[2]),draw(grammar,g[0],g[1],2,g[5]),
- draw(grammar,ex[0],ex[1],3,g[0]+' · '+g[1])]
+ // Keep the five prompts stable for existing drafts. Only draw alternatives
+ // from the mini lesson and material the learner has marked as learned.
+ const knownWords=learnedBank(0)
+ const questions=[...v.map(w=>[w[0],meaningChoices(w,[...v,...knownWords]),n,names[0],w[3].length?example(w[3][0]):'']),
+  [k[0],meaningChoices(k,learnedBank(1)),n,names[1],'Readings · '+k[2]],
+  [g[0],[g[1]],n,names[2],g[5]],
+  [ex[0],[ex[1]],n,names[3],g[0]+' · '+g[1]]]
  return {g,k,v,ex,questions}
 }
-let activeDay
+let activeDay,dailyItems
 function daily(n=dailyLevel()){
  const now=new Date(),day=dayNumber(now),key=dailyKey(day,n)
  const {g,k,v,ex}=dailySet(day,n)
+ dailyItems=[...v,k]
  const best=state.best?.[key],draft=state.dailyDraft?.[key]
  const date=now.toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'})
  show(`<div class="line daytop"><span>${date}</span><select aria-label="Daily level" onchange="state.dailyLevel=+this.value;save();daily()">${levels.map(l=>'<option value="'+l+'" '+(n===l?'selected':'')+'>N'+l+'</option>').join('')}</select></div>
@@ -47,8 +40,8 @@ function daily(n=dailyLevel()){
  <div class="box lessonFocus"><small>Grammar · N${n}</small><h2 lang="ja">${g[0]}</h2><p>${g[1]}</p><div>${g[5]}</div>
  <div class="sample"><div lang="ja">${ex[0]}</div><details><summary>Check translation</summary>${ex[1]}</details></div></div>
  <h3>Two words & a kanji</h3>
- ${[...v,k].map(a=>'<div class="dayWord"><div class="jp" lang="ja">'+a[0]+'</div><div>'+a[1]+'</div>'+(a===k?'<em>Readings · '+a[2]+'</em>':a[3].length?'<details><summary>Example</summary>'+example(a[3][0])+'</details>':'')+'</div>').join('')}
- <p>Read the sentence aloud, then look away and recall the two words and the kanji.</p>
+ ${dailyItems.map((a,i)=>'<div class="dayWord"><div class="jp" lang="ja">'+a[0]+'</div><div>'+a[1]+'</div>'+(a===k?'<em>Readings · '+a[2]+'</em>':a[3].length?'<details><summary>Example</summary>'+example(a[3][0])+'</details>':'') +markButton(a===k?1:0,a,'dailyItems['+i+']')+'</div>').join('')}
+ <p>Quiz choices come from this lesson and your learned items. When there’s no other choice, recall the answer before revealing it.</p>
  ${btn(draft?'Resume quiz · '+(draft.pos+1)+'/5':best==null?'Take today’s quiz →':'Retake quiz →','startDaily('+day+','+n+')')}
  <em>New lesson at local midnight. Progress stays on this device.</em>${credit}`,6)
 }
