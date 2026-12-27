@@ -45,6 +45,7 @@ function submitWord(event,item,ref){
  const form=event.currentTarget
  if(!checkWriting(form,item))return
  state.learned[itemKey(0,item)]=true
+ scheduleItem(itemKey(0,item),true)
  save()
  form.outerHTML=markButton(0,item,ref)
 }
@@ -52,6 +53,7 @@ function toggleLearned(button,t,a,ref){
  const key=itemKey(t,a)
  if(state.learned[key])delete state.learned[key]
  else if(t===1)state.learned[key]=true
+ scheduleItem(key,!!state.learned[key])
  save()
  button.outerHTML=markButton(t,a,ref)
  if(document.querySelector('#onlyLearned')?.checked)searchLibrary()

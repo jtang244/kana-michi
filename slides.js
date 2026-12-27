@@ -17,14 +17,14 @@ function lesson(i){
 function slide(index){
  const {slides,title,section,i}=deck
  if(index<0)return home()
- if(index===slides.length)return deck.n5?n5Practice(i):practice(i)
+ if(index===slides.length)return deck.advanced?patternQuiz(deck.n,i):deck.n5?n5Practice(i):practice(i)
  deck.index=index
  const part=slides[index],atEnd=index===slides.length-1
  const dots=slides.map((s,k)=>'<span class="'+(k<=index?'filled':'')+'"></span>').join('')
  show(`<section class="deck">
  <div class="deckTop">${deck.select||btn('← Lessons','home()','')}<span>${section} · ${index+1} of ${slides.length}</span></div>
  <div class="segments">${dots}</div>
- <h1>${title}</h1>
+ <h1 class="${deck.advanced?'grammarHeading':''}">${deck.advanced&&(index===0||part.puzzle)?deck.chapter:title}</h1>
  ${deck.status?'<em>'+deck.status+'</em>':''}
  <article><small>${part.label}</small><div id="slideBody">${typeof part.html==='function'?part.html():part.html||''}</div></article>
  <div class="controls">${index?btn('← Back','slide('+(index-1)+')','secondary'):'<span></span>'}
@@ -33,7 +33,9 @@ function slide(index){
  ${deck.quiz?credit:''}</section>`,deck.quiz?6:0)
  if(part.check)quickCheck(part)
  if(part.words)wordCard(deck.word)
- if(!part.words&&!part.check)lessonLinks(part)
+ if(part.characters)characterCard(deck.char)
+ if(!part.characters&&!part.words&&!part.check)lessonLinks(part)
+ if(deck.advanced){pathLink(deck.n,i);if(!part.audio)n5Listen()}
  if(part.rows)n5Sounds(0)
  if(deck.n5){n5Route('n5-'+(i+1));n5Listen()}
  const heading=document.querySelector('.deck h1')
@@ -62,9 +64,9 @@ function wordCard(n){
  deck.word=n
  const list=deck.slides[deck.index].words
  const [term,en]=list[n]
- const ref=deck.n5?'n5Words['+deck.i+']['+n+']':'courseItems['+(deck.i*5+n)+']'
+ const ref=deck.advanced?'courseBanks['+deck.n+'][0]['+deck.i+']['+n+']':deck.n5?'n5Words['+deck.i+']['+n+']':'courseItems['+(deck.i*5+n)+']'
  document.querySelector('#slideBody').innerHTML=ruby(`
- <div class="wordFlip"><div lang="ja" class="jp">${term}</div><details><summary>Reveal meaning</summary>${en}</details>${markButton(0,deck.n5?list[n]:courseItems[deck.i*5+n],ref)}</div>
+ <div class="wordFlip"><div lang="ja" class="jp">${term}</div><details><summary>Reveal meaning</summary>${en}</details>${markButton(0,(deck.n5||deck.advanced)?list[n]:courseItems[deck.i*5+n],ref)}</div>
  <div class="wordNav">${btn('‹','wordCard('+(n-1)+')','secondary')} Word ${n+1} of ${list.length} ${btn('›','wordCard('+(n+1)+')','secondary')}</div>`)
  const [prev,next]=document.querySelectorAll('.wordNav button')
  prev.disabled=n===0;next.disabled=n===list.length-1

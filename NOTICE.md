@@ -1,4 +1,4 @@
-Michi adapts OpenJLPT v0.3.0 (https://github.com/evanclan/OpenJLPT) by selecting fields and examples, formatting readings and converting records to JavaScript. The adapted data in data.js is licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Original notice follows.
+Michi adapts OpenJLPT v0.3.0 (https://github.com/evanclan/OpenJLPT) by selecting fields and examples, formatting readings and converting records to JavaScript. The adapted data in data.js and usage.js is licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Original notice follows.
 
 # NOTICE — Data Sources & Attribution
 

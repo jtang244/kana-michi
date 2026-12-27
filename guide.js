@@ -1,4 +1,4 @@
-const levels=[5,4,3,2,1], names=['Vocabulary','Kanji','Grammar','Sentence meaning','Reading','Kana']
+const levels=[5,4,3,2,1], names=['Vocabulary','Kanji','Grammar','Sentence meaning','Reading','Kana','Listening']
 const focus={
 5:'Read daily schedules, prices and short messages. Start with kana, particles and polite verb endings.',
 4:'Follow everyday conversations in writing. Study plain forms, requests, permission and reasons.',
@@ -11,10 +11,10 @@ function guide(n=state.target||5){
  show(`<small>Japanese Language Proficiency Test</small><h1>JLPT study guide</h1>
  <div class="tabs">${levels.map(l=>btn('N'+l,'guide('+l+')',l===n?'primary':'secondary')).join('')}</div>
  <h2>N${n} · ${['','Advanced','Upper intermediate','Intermediate','Elementary','Foundations'][n]}</h2><p>${focus[n]}</p>
- ${n===5?n5Banner():''}
+ ${pathBanner(n)}
  ${data.map((items,t)=>btn('<span>'+names[t]+'<em>'+items.length.toLocaleString()+' entries</em></span><i>→</i>','browse('+t+','+n+')','row')).join('')}
  <div class="box"><h3>N${n} practice exam</h3><p>30 questions · Vocabulary, kanji, grammar and reading. Review missed items after submitting.</p>
- ${btn('Start N'+n+' exam →','newTest('+n+')')}
+ ${btn('Start N'+n+' exam →','newTest('+n+')')} ${btn('Timed exam','mockIntro('+n+')','secondary')}
  ${state['last'+n]?'<em>Last score · '+state['last'+n]+'</em>':''}</div>
  <h3>Study routine</h3><p>Learn ten words and five kanji. Choose two grammar patterns and write your own examples. Take a practice exam, then revisit missed questions in Review.</p>
  <p>For listening practice, choose N${n} on the <a href="https://www.jlpt.jp/e/samples/sampleindex.html">official JLPT sample questions page</a>. These written quizzes use raw scores and do not predict an official result.</p>${credit}`,4)
@@ -89,7 +89,7 @@ const passages=`
 1|数字[すうじ]は客観的[きゃっかんてき]に見[み]える。とはいえ、何[なに]を測[はか]るかは人[ひと]が選[えら]ぶ。|筆者[ひっしゃ]が示唆[しさ]するのは？|指標[しひょう]に主観[しゅかん]が入[はい]る|測定[そくてい]は不要[ふよう]だ|数字[すうじ]は常[つね]に正確[せいかく]だ|選択[せんたく]は不可能[ふかのう]だ|Choosing what to measure introduces subjectivity.
 `.trim().split('\n').map(s=>s.split('|'))
 function exam(){
- show('<small>Placement exam</small><h1>Find your starting point</h1><p>60 questions across N5–N1. Each level includes 11 written questions. Five kana questions are scored separately.</p><p>A fresh attempt avoids prompts from the previous placement. Progress saves here after each answer. Aim for 75% per level.</p>'+
+ show('<div class="line">'+btn(timed?'Resume timed exam':'Full-length exam',timed?'mockPage()':'mockIntro()','secondary')+btn('Listen & speak','lab()','secondary')+'</div><small>Placement exam</small><h1>Find your starting point</h1><p>60 questions across N5–N1. Each level includes 11 written questions. Five kana questions are scored separately.</p><p>A fresh attempt avoids prompts from the previous placement. Progress saves here after each answer. Aim for 75% per level.</p>'+
  (state.paper?btn('Resume · '+(state.paper.pos+1)+' / 60','resumeTest()')+' ':'')+btn(state.paper?'New attempt':'Begin exam →','newTest(0)',state.paper?'secondary':'primary')+
  (state.draft?'<p>'+btn('Finish previous course exam','placement(true)','secondary')+'</p>':'')+
  (state.last0?'<p>Last placement · '+state.last0+'</p>':'')+'<br><br><h3>Practice by level</h3><p>30 written questions per test</p><div class="tabs">'+levels.map(n=>btn('N'+n,'newTest('+n+')','secondary')).join('')+'</div>',2)
@@ -134,7 +134,7 @@ function newTest(n){
  }
  state['prev'+n]=q.map(a=>a[0]);save();start(q,3)
 }
-function record(item,ok){
+function record(item,ok,persist=true){
  const type=item[3]||(mode===1?'Kana':item[0].startsWith('Which sentence')?'Sentence meaning':'Grammar')
  const stats=state.stats??={}
  const log=stats[type]??={total:0,wrong:0,items:[]}
@@ -147,16 +147,16 @@ function record(item,ok){
  let old=log.items.find(a=>a[0]===item[0]&&a[1][0]===item[1][0])
  if(!ok){
   log.wrong++
-  if(!old){old=[item[0],item[1],null,type,(mode===7||mode===0||mode===3||mode===5)?item[4]||'':'',0];log.items.push(old)}
+  if(!old){old=[item[0],item[1],null,type,(mode>=7||mode===0||mode===3||mode===5)?item[4]||'':'',0];log.items.push(old)}
   old[5]++
  }else if(old)old[5]=Math.max(0,old[5]-1)
  log.items.sort((a,b)=>b[5]-a[5]);log.items=log.items.slice(0,type==='Kana'?208:80)
- save()
+ if(persist)save()
 }
 function review(){
  const counts=Object.entries(state.kanaCounts||{}).filter(([,v])=>v[1]).sort((a,b)=>b[1][1]-a[1][1])
  const stats=Object.entries(state.stats||{}).sort((a,b)=>b[1].wrong-a[1].wrong)
- show('<small>On this device</small><h1>Review</h1><br>'+btn('Learned items only →','learnedPractice()')+'<p>Misses include “Unsure”. Practice your most frequent mistakes first. Correct retries lower their priority.</p><h3>Most missed kana</h3>'+
+ show('<small>On this device</small><h1>Review</h1>'+dueBanner()+'<br>'+btn('Learned items only →','learnedPractice()')+'<p>Misses include “Unsure”. Practice your most frequent mistakes first. Correct retries lower their priority.</p><h3>Most missed kana</h3>'+
  (counts.length?'<div class="grid">'+counts.slice(0,10).map(([c,[total,errors]])=>'<div>'+c+'<em>'+errors+' / '+total+' missed</em></div>').join('')+'</div><p>'+btn('Practice missed kana','retry(5)')+'</p>':'<p>No missed kana yet. '+btn('Open drills →','kana()','secondary')+'</p>')+
  '<br><h3>Question types</h3>'+(stats.length?stats.map(([name,x])=>'<div class="row"><span>'+name+'<em>'+x.wrong+' missed in '+x.total+' attempts · '+Math.round((1-x.wrong/x.total)*100)+'% correct</em></span>'+(x.items.length?btn('Retry →','retry('+names.indexOf(name)+')','secondary'):'')+'</div>').join(''):'<p>Complete lesson checks or practice tests to see your results here.</p>')+'<br>'+btn('Practice exams →','guide()','secondary'),5)
 }
@@ -177,7 +177,7 @@ function results(){
    const byLevel=levels.map(n=>queue.filter(x=>x[2]===n))
    const weak=byLevel.findIndex(a=>a.filter(x=>!miss.includes(x)).length/a.length<.75)
    state.target=levels[weak]||1
-   html+='<p>'+(weak<0?'All five levels cleared the study target. Review N1.':'Recommended starting level · N'+state.target)+'</p>'+btn('Open N'+state.target+' guide','guide()')+byLevel.map((a,i)=>stat('N'+levels[i],a)).join('')
+   html+='<p>'+(weak<0?'All five levels cleared the study target. Review N1.':'Recommended starting level · N'+state.target)+'</p>'+btn('Open N'+state.target+' course','pathHome(state.target)')+byLevel.map((a,i)=>stat('N'+levels[i],a)).join('')
   }
   save()
   html+='<br><h3>By skill</h3>'+names.map(name=>{const a=queue.filter(x=>x[3]===name);return a.length?stat(name,a):''}).join('')

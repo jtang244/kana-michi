@@ -14,7 +14,7 @@ function n5Banner(){
 }
 function n5Home(group=Math.floor(n5Progress.next/6)){
  const i=n5Progress.next,count=n5Progress.done.length
- show(`<small>JLPT N5 · 10 units</small><h1>Japanese foundations</h1>
+ show(`<small>JLPT N5 · 10 units</small><h1>Japanese foundations</h1>${pathTabs()}
  <p>From your first kana to reading a day-trip itinerary. Each unit has six short lessons. The first three word cards in each lesson are your quiz vocabulary. The remaining cards are extra practice.</p>
  ${track(count,60)}<em>${count} of 60 lessons complete</em>
  <div class="box"><small>${count===60?'Course complete':'Up next · '+pad(i+1)}</small><h3>${count===60?'Try the N5 exam':n5Content[i][0]}</h3><br>
@@ -24,10 +24,10 @@ function n5Home(group=Math.floor(n5Progress.next/6)){
  ${n5Content.slice(u*6,u*6+6).map(([title],j)=>{
  const k=u*6+j
  return btn('<span class="num">'+(n5Done(k)?'✓':pad(k+1))+'</span><span>'+title+'</span><i>→</i>','n5Lesson('+k+')','row')
- }).join('')}
+ }).join('')}${checkpointButton(5,u)}
  </details>`).join('')}
  <h3>Test your progress</h3><p>Try a randomized 30-question written exam. For official listening samples, select N5 on the <a href="https://www.jlpt.jp/e/samples/sampleindex.html">JLPT samples page</a>.</p>
- ${btn('N5 practice exam →','newTest(5)')} ${btn('N5 reference','guide(5)','secondary')}${credit}`,0)
+ ${btn('N5 practice exam →','newTest(5)')} ${btn('Timed exam','mockIntro(5)','secondary')} ${btn('N5 reference','guide(5)','secondary')}${credit}`,0)
  n5Route()
 }
 function n5Lesson(i){
@@ -72,6 +72,7 @@ function n5Results(){
   show('<small>N5 · Lesson '+pad(i+1)+'</small><h1>'+score+'</h1><p>Retry the questions you missed to complete this lesson.</p>'+btn('Retry missed','start(miss,7)')+' '+btn('Read again','n5Lesson('+i+')','secondary'),0)
  }else{
   if(!n5Done(i))n5Progress.done.push(i)
+  schedulePattern(5,i)
   let next=n5Content.findIndex((_,j)=>j>i&&!n5Done(j))
   if(next<0)next=n5Content.findIndex((_,j)=>!n5Done(j))
   n5Progress.next=Math.max(0,next)
@@ -87,14 +88,7 @@ function n5Listen(){
  const play=document.createElement('button')
  play.textContent='Listen'
  play.className='secondary'
- play.onclick=()=>{
-  const voice=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang))
-  const speech=new SpeechSynthesisUtterance(plain(el.innerHTML))
-  speech.lang='ja-JP';speech.rate=.83
-  if(voice)speech.voice=voice
-  speech.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))play.textContent='Japanese voice unavailable'}
-  speechSynthesis.cancel();speechSynthesis.speak(speech)
- }
+ play.onclick=()=>playJapanese(el.innerHTML,play)
  el.after(play)
 }
 
