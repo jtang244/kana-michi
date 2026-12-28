@@ -5,13 +5,14 @@ function exampleSlide([rule,jp,en],i){
  <div class="illustration"><div class="jp" lang="ja">${jp}</div>
  <details><summary>Check translation</summary>${en}</details></div>`}
 }
-function lesson(i){
+function lesson(i,entry){
  unit=level(i)
  const {steps,check}=course[i]
  const slides=steps.map(exampleSlide)
  slides.splice(1,0,{label:'Quick check',check})
  slides.push({label:'Word practice',words:vocabulary[i]})
  deck={i,slides,title:lessons[i][0],section:'Lesson '+pad(i+1),index:0,word:0}
+ if(entry)connectTopic(entry)
  slide(0)
 }
 function slide(index){
@@ -38,6 +39,7 @@ function slide(index){
  if(deck.advanced){pathLink(deck.n,i);if(!part.audio)n5Listen()}
  if(part.rows)n5Sounds(0)
  if(deck.n5){n5Route('n5-'+(i+1));n5Listen()}
+ if(deck.concept)n5Route('learn-'+deck.concept.key)
  const heading=document.querySelector('.deck h1')
  heading.tabIndex=-1
  heading.focus({preventScroll:true})

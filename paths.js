@@ -62,7 +62,7 @@ function getBanks(n){
   return groups
  })
 }
-function openPattern(n,i){
+function openPattern(n,i,entry){
  const g=library[n][2][i]
  if(!g)return pathHome(n)
  const [term,meaning,,examples,,form]=g
@@ -79,6 +79,7 @@ function openPattern(n,i){
  {label:'Word practice · First 3 in focus',words:v[i]}
  ]
  deck={n,i,advanced:true,slides,title:term,chapter:chapters[n][pathUnit(n,i)][1],section:'N'+n+' · '+pad(i+1),index:0,word:0,char:0,select:btn('← Course','pathHome('+n+')','')}
+ if(entry)connectTopic(entry)
  progress(n).next=i;save();slide(0)
 }
 function characterCard(j){
@@ -143,12 +144,14 @@ function pathResults(){
   show('<small>N'+n+' · Units 1–'+(u+1)+'</small><h1>'+score+'</h1><p>'+back+'</p>'+(miss.length?btn('Retry missed','pathSession.retry=true;start(miss,8)'):'All correct.'),0)
   return
  }
+ if(miss.length&&topicResult(n,i,score))return
  if(miss.length)return show('<small>Lesson review</small><h1>'+score+'</h1><p>Clear the missed items to complete this lesson.</p>'+btn('Retry missed','start(miss,8)')+' '+btn('Read again',pathAction(n,i),'secondary'))
  studied(n,i)
  if(!p.done.includes(i))p.done.push(i)
  const next=library[n][2].findIndex((_,j)=>j>i&&!p.done.includes(j))
  p.next=next<0?Math.max(0,library[n][2].findIndex((_,j)=>!p.done.includes(j))):next
  schedulePattern(n,i);save()
+ if(topicResult(n,i,score))return
  const unitIndex=pathUnit(n,i)
  show('<small>N'+n+' · Lesson complete</small><h1>'+score+'</h1><p>'+p.done.length+' of '+totalLessons(n)+' complete</p>'+
  (p.done.length===totalLessons(n)?btn('Timed exam','mockIntro('+n+')'):btn('Next lesson →',pathAction(n,p.next)))+' '+back+

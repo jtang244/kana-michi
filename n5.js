@@ -30,7 +30,7 @@ function n5Home(group=Math.floor(n5Progress.next/6)){
  ${btn('N5 practice exam →','newTest(5)')} ${btn('Timed exam','mockIntro(5)','secondary')} ${btn('N5 reference','guide(5)','secondary')}${credit}`,0)
  n5Route()
 }
-function n5Lesson(i){
+function n5Lesson(i,entry){
  if(!Number.isInteger(i)||!n5Content[i])return n5Home()
  const [title,ids,rule,text,en,wrong]=n5Content[i]
  const target=text.match(/\{(.+?)\}/)[1],jp=text.replace(/[{}]/g,'')
@@ -54,6 +54,7 @@ function n5Lesson(i){
  }
  slides.push({label:'Word practice · First 3 in focus',words:cards})
  deck={i,slides,title,section:'N5 · '+pad(i+1),index:0,word:0,n5:true,select:btn('← Course','n5Home('+Math.floor(i/6)+')','')}
+ if(entry)connectTopic(entry)
  n5Progress.next=i;save();slide(0)
 }
 function n5Practice(i){
@@ -68,6 +69,7 @@ function n5Practice(i){
 }
 function n5Results(){
  const i=queue[0][2],score=(queue.length-miss.length)+' / '+queue.length
+ if(miss.length&&topicResult(5,i,score))return
  if(miss.length){
   show('<small>N5 · Lesson '+pad(i+1)+'</small><h1>'+score+'</h1><p>Retry the questions you missed to complete this lesson.</p>'+btn('Retry missed','start(miss,7)')+' '+btn('Read again','n5Lesson('+i+')','secondary'),0)
  }else{
@@ -78,6 +80,7 @@ function n5Results(){
   if(next<0)next=n5Content.findIndex((_,j)=>!n5Done(j))
   n5Progress.next=Math.max(0,next)
   save()
+  if(topicResult(5,i,score))return
   show('<small>Lesson complete · '+score+'</small><h1>'+n5Content[i][0]+' ✓</h1><p>'+n5Progress.done.length+' of 60 complete</p>'+
   (next<0?btn('Practice exam →','newTest(5)'):btn('Next lesson →','n5Lesson('+next+')'))+' '+btn('Course units','n5Home()','secondary'),0)
  }
