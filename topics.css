@@ -12,3 +12,39 @@
  .seeTopic{padding-inline:10px;font-size:14px}
  .sheet .lessonEntry{gap:10px}
 }
+
+.journey{background:#1e3431;color:#fffcf1;display:grid;grid-template-columns:1fr 1.7fr;gap:14px 40px;align-items:center;border-radius:20px;padding:25px 30px 15px;margin:0 0 22px;font:14px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums;--track:#415451;--fill:#ffad79}
+.journey .statLine,.journey .rank{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.journey .rank svg{color:#ffc48c}
+.journey .rank b{display:block;text-transform:uppercase;font-size:12px;color:#ffcb9a;letter-spacing:1.4px}
+.journey strong{font:normal 38px/1 Georgia;letter-spacing:-1px}
+.journey .meter{height:8px;background:var(--track);border-radius:10px;overflow:hidden;margin-top:7px;position:relative}
+.meter>div{height:100%;position:relative}
+.meter span{display:block;min-width:3px;height:100%;background:var(--fill);border-radius:10px}
+.overall .meter{height:15px;margin-top:14px}
+.overall .meter:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(5% - 2px),#1e3431 calc(5% - 2px) 5%)}
+.skillBars{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;--fill:#80d6ba}
+.skillBars>div:nth-child(2){--fill:#f0c874}
+.skillBars>div:nth-child(3){--fill:#8ac7ed}
+.skillBars>div:nth-child(4){--fill:#f5a899}
+.skillBars span{color:#c3d1cc;font-size:13px}
+.skillBars b{color:#fffcf1}
+.journey details{grid-column:1/-1;color:#cfddd7;font-size:13px}
+.journey summary{width:fit-content;padding:5px 0}
+.journey details div{line-height:1.65;max-width:72ch;padding:4px 0 10px}
+.sheet .journey{grid-template-columns:1fr;margin:24px 0}
+@media(max-width:900px){
+ .journey{grid-template-columns:1fr;padding:20px 20px 5px;gap:16px}
+ .journey summary{display:flex;align-items:center;min-height:40px}
+ .journey summary:after{content:"＋";margin-left:6px}
+ .journey details[open] summary:after{content:"−"}
+}
+@media(max-width:540px){
+ .journey{gap:14px;padding:17px 18px 4px}
+ .journey strong{font-size:32px}
+ .skillBars{gap:15px 22px}
+ .skillBars .statLine{display:block}
+ .skillBars .statLine span{display:block;margin-top:2px}
+ .overall .meter{margin-top:10px;height:12px}
+ .journey details{margin-top:-6px}
+}

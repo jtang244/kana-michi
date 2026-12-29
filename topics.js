@@ -128,13 +128,12 @@ function resumeEntry(){
 }
 function home(){
  const e=resumeEntry(),topic=topics[e.topic]
- show(`<section class="hero">${document.querySelector('#scene').innerHTML}
+ show(`${progressPanel()}<section class="hero">${document.querySelector('#scene').innerHTML}
  <small>Topic ${pad(e.topic+1)} / ${chapterOf(e).title}</small>
  <h1>${topic.title}</h1><p>${topic.goal}</p>
  ${btn((state.topicCursor?'Continue':'Start')+' lesson →',openAction(e))}
  ${btn('See topic','topicHome('+e.topic+','+e.chapter+')','seeTopic')}</section>
  <div class="columns"><section class="catalog"><h2>Learn by topic</h2>
- <em>${tally(trail)} of ${trail.length} lessons complete</em>
  <input type="search" aria-label="Search all lessons" placeholder="Search topics, words or grammar" oninput="lessonList(this.value)">
  <div id="list"></div></section><aside><h2>Practice</h2>${dailyBanner()}${dueBanner()}
  ${btn('Learned items only <i>→</i>','learnedPractice()','row')}
@@ -205,7 +204,7 @@ function topicResult(n,i,score){
   const next=trail.slice(e.id+1).find(remaining)||trail.find(remaining)
   state.topicCursor=next?.key
   save()
-  show('<small>Lesson complete · '+score+'</small><h1>'+entryName(e)+' ✓</h1>'+
+  show('<small>Lesson complete · '+score+'</small><h1>'+entryName(e)+' ✓</h1>'+progressPanel()+
    (next?'<p>Up next · '+topics[next.topic].title+'</p><h2>'+entryName(next)+'</h2><br>'+btn('Next lesson →',openAction(next)):'<p>All lessons complete.</p>')+' '+back)
  }
  return true
