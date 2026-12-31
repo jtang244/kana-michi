@@ -135,7 +135,7 @@ function home(){
  ${btn('See topic','topicHome('+e.topic+','+e.chapter+')','seeTopic')}</section>
  <div class="columns"><section class="catalog"><h2>Learn by topic</h2>
  <input type="search" aria-label="Search all lessons" placeholder="Search topics, words or grammar" oninput="lessonList(this.value)">
- <div id="list"></div></section><aside><h2>Practice</h2>${dailyBanner()}${dueBanner()}
+ <div id="list"></div></section><aside><h2>Practice</h2>${tutorBanner()}${dailyBanner()}${dueBanner()}
  ${btn('Learned items only <i>→</i>','learnedPractice()','row')}
  <br><h2>Kana practice</h2>${['Hiragana','Katakana'].map((x,j)=>btn('<b lang="ja">'+['あ','ア'][j]+'</b><span>'+x+'<em>Chart & drills</em></span><i>→</i>','kana('+j+')','tile')).join('')}</aside></div>`,0,true)
  lessonList('')
@@ -176,7 +176,7 @@ function topicHome(j,c){
  <em>${done} of ${t.items.length} lessons complete</em>
  ${t.chapters.map((ch,k)=>`<details class="n5unit" ${k===focus?'open':''}>
  <summary>${ch.title}<em>${tally(ch.items)} / ${ch.items.length} complete</em></summary>
- ${ch.items.map(e=>entryRow(e)).join('')}</details>`).join('')}`)
+ ${btn('Tutor me · '+ch.title+' →','tutorStart('+ch.items[0].id+')','tutorLink')}${ch.items.map(e=>entryRow(e)).join('')}</details>`).join('')}`)
  n5Route('topic-'+(j+1))
 }
 function openConcept(id){

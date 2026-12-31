@@ -21,12 +21,14 @@ function slide(index){
  if(index===slides.length)return deck.advanced?patternQuiz(deck.n,i):deck.n5?n5Practice(i):practice(i)
  deck.index=index
  const part=slides[index],atEnd=index===slides.length-1
+ const guided=!deck.quiz&&!index&&trail.find(e=>e.i===i&&e.n===(deck.advanced?deck.n:deck.n5?5:0))
  const dots=slides.map((s,k)=>'<span class="'+(k<=index?'filled':'')+'"></span>').join('')
  show(`<section class="deck">
  <div class="deckTop">${deck.select||btn('← Lessons','home()','')}<span>${section} · ${index+1} of ${slides.length}</span></div>
  <div class="segments">${dots}</div>
  <h1 class="${deck.advanced?'grammarHeading':''}">${deck.advanced&&(index===0||part.puzzle)?deck.chapter:title}</h1>
  ${deck.status?'<em>'+deck.status+'</em>':''}
+ ${guided?btn('Tutor me · Learn through questions →','tutorStart('+guided.id+')','tutorLink'):''}
  <article><small>${part.label}</small><div id="slideBody">${typeof part.html==='function'?part.html():part.html||''}</div></article>
  <div class="controls">${index?btn('← Back','slide('+(index-1)+')','secondary'):'<span></span>'}
  ${btn(atEnd?(deck.action||'3-question quiz →'):'Next →',atEnd&&deck.quiz?deck.quiz:'slide('+(index+1)+')')}</div>

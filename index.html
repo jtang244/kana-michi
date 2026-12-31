@@ -21,7 +21,7 @@ nav{width:96%;gap:8px;justify-content:space-between}.brand{margin-right:0}
 
 .tabs{display:flex;gap:7px;margin:26px 0;flex-wrap:wrap}.tabs button{flex:1;padding:13px 9px}.credit,.sheet .credit{font:13px/1.6 Arial;color:#58605a;margin-top:32px}a{color:#a33726}.entry b{font:600 12px Arial;color:#a33726}.entry .jp{font-size:21px;line-height:1.9}#items summary{list-style:none}#items summary:hover{background:#f0efe9}.extra{padding:14px 18px;background:#eeeee7;border-radius:10px;line-height:2}.sample{margin:14px 0;font-size:15px}.sample div{font-size:19px;line-height:2}.sample a{font-size:12px}.sheet,.entry,.answer{overflow-wrap:anywhere}.answer{line-height:1.7}.grid{margin-top:18px}.sheet .row{justify-content:space-between}.sheet .row span:nth-child(2){text-align:right}
 @media(max-width:700px){nav{display:grid;grid-template-columns:repeat(6,1fr);gap:0;height:92px;width:96%}.brand{grid-column:1/-1;justify-self:center;margin:0}.brand svg{display:block}nav button{font-size:12px}.entry b{grid-column:2;grid-row:1/3}.grid div{padding:4px}.grid em{font-size:11px}.entry{grid-template-columns:minmax(0,1fr) auto}}
-</style><link rel="stylesheet" href="mobile.css?v=2"><link rel="stylesheet" href="slides.css?v=8"><link rel="stylesheet" href="definitions.css?v=7"><link rel="stylesheet" href="topics.css?v=10">
+</style><link rel="stylesheet" href="mobile.css?v=2"><link rel="stylesheet" href="slides.css?v=8"><link rel="stylesheet" href="definitions.css?v=7"><link rel="stylesheet" href="topics.css?v=11">
 <header><nav></nav></header><main></main>
 <template id="scene">
 <svg viewBox="0 0 820 340" aria-hidden="true">
@@ -230,10 +230,12 @@ pool=chars.map((c,i)=>[script?[...c].map(x=>String.fromCharCode(x.charCodeAt(0)+
 document.querySelector('#chart').innerHTML='<p>'+['Read each row aloud. を is written wo and usually sounds like o.','Two small strokes voice a sound. A small circle turns the h row into p.','Small ya, yu and yo combine with the preceding kana into one beat.','Practice one row at a time, then try a mixed drill.'][group]+'</p><div class="grid" style="grid-template-columns:repeat('+(group===2?3:5)+',1fr)">'+pool.map(([c,s])=>'<div lang="ja">'+c+'<em>'+s+'</em></div>').join('')+'</div>'}
 function drill(){start(mix(pool).slice(0,10).map(([c,s])=>[c,[s,...mix(new Set(pool.map(x=>x[1]).filter(x=>x!==s))).slice(0,3)]]),1)}
 </script>
-<script src="data.js"></script><script src="guide.js?v=8"></script><script src="learned.js?v=7"></script><script src="daily.js?v=5"></script><script src="course.js"></script><script src="definitions.js?v=7"></script><script src="slides.js?v=9"></script><script src="n5-content.js"></script><script src="n5.js?v=9"></script>
-<script src="usage.js"></script><script src="paths.js?v=9"></script><script src="recall.js"></script><script src="speech.js"></script><script src="mock.js"></script><script src="placement.js"></script><script src="topics.js?v=10"></script><script src="progress.js?v=10"></script>
+<script src="data.js"></script><script src="guide.js?v=8"></script><script src="learned.js?v=7"></script><script src="daily.js?v=5"></script><script src="course.js"></script><script src="definitions.js?v=7"></script><script src="slides.js?v=11"></script><script src="n5-content.js"></script><script src="n5.js?v=9"></script>
+<script src="usage.js"></script><script src="paths.js?v=9"></script><script src="recall.js"></script><script src="speech.js"></script><script src="mock.js"></script><script src="placement.js"></script><script src="topics.js?v=11"></script><script src="progress.js?v=10"></script><script src="tutor.js?v=11"></script>
 <script>
 function route(){
+ const guided=trail.find(e=>location.hash==='#tutor-'+e.key)
+ if(guided)return tutorStart(guided.id)
  const topic=location.hash.match(/^#topic-(\d+)$/)
  if(topic&&topics[topic[1]-1])return topicHome(topic[1]-1)
  const entry=trail.find(e=>location.hash==='#learn-'+e.key)
