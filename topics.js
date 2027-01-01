@@ -128,11 +128,11 @@ function resumeEntry(){
 }
 function home(){
  const e=resumeEntry(),topic=topics[e.topic]
- show(`${progressPanel()}<section class="hero">${document.querySelector('#scene').innerHTML}
+ show(`<section class="hero">${document.querySelector('#scene').innerHTML}
  <small>Topic ${pad(e.topic+1)} / ${chapterOf(e).title}</small>
  <h1>${topic.title}</h1><p>${topic.goal}</p>
  ${btn((state.topicCursor?'Continue':'Start')+' lesson →',openAction(e))}
- ${btn('See topic','topicHome('+e.topic+','+e.chapter+')','seeTopic')}</section>
+ ${btn('See topic','topicHome('+e.topic+','+e.chapter+')','seeTopic')}</section>${progressPanel()}
  <div class="columns"><section class="catalog"><h2>Learn by topic</h2>
  <input type="search" aria-label="Search all lessons" placeholder="Search topics, words or grammar" oninput="lessonList(this.value)">
  <div id="list"></div></section><aside><h2>Practice</h2>${tutorBanner()}${dailyBanner()}${dueBanner()}
